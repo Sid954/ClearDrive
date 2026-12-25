@@ -127,7 +127,9 @@ public partial class CleanView : UserControl, INavigable
         foreach (var row in _rows) { row.Changed -= Row_Changed; row.SubsetReset -= Row_SubsetReset; }
         _rows.Clear();
 
-        foreach (var r in results.Where(r => r.AllocatedBytes > 0 || r.Rule.HasGuidedAction))
+        // Explain-only and guided rules are never size-measured by the scanner (no scan path),
+        // so they must be included explicitly or they would vanish from the list entirely.
+        foreach (var r in results.Where(r => r.AllocatedBytes > 0 || r.Rule.HasGuidedAction || r.Rule.Action == "explain"))
         {
             var row = new ResultRow(r);
             row.Changed += Row_Changed;
@@ -368,7 +370,7 @@ public partial class CleanView : UserControl, INavigable
         var res = row.Result;
         var rule = res.Rule;
         string size;
-        if (res.AllocatedBytes <= 0) size = "nothing measured right now";
+        if (res.AllocatedBytes <= 0) size = rule.Deletable ? "nothing measured right now" : "size not measured";
         else if (res.HasExcludedPaths)
             size = $"{Format.Bytes(res.IncludedBytes)} selected of {Format.Bytes(res.AllocatedBytes)}";
         else

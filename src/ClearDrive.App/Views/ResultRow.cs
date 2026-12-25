@@ -61,8 +61,13 @@ public sealed class ResultRow : INotifyPropertyChanged
 
     public string Name => Result.Rule.Name;
     public string Category => Result.Rule.Category;
-    /// <summary>Size of the ticked folders — what cleaning would actually touch.</summary>
-    public string SizeText => Format.Bytes(Result.IncludedBytes);
+    /// <summary>
+    /// Size of the ticked folders — what cleaning would actually touch. Guided and explain-only
+    /// rows are never measured, so they say so instead of claiming "0 B".
+    /// </summary>
+    public string SizeText => Result.Rule.Deletable
+        ? Format.Bytes(Result.IncludedBytes)
+        : Result.AllocatedBytes > 0 ? Format.Bytes(Result.AllocatedBytes) : "Not measured";
     public long AllocatedBytes => Result.IncludedBytes;
     public int Tier => Result.Rule.Tier;
     public string TierText => Result.Rule.TierName;
