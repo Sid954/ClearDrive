@@ -1,0 +1,12 @@
+bin/
+obj/
+dist/
+dist-lite/
+release/
+*.pdb
+*.user
+.vs/
+
+# Local scratch: shared screenshots and verification captures (not shipped).
+uploads/
+artifacts/

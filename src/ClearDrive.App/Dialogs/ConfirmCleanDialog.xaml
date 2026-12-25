@@ -1,0 +1,54 @@
+<Window x:Class="ClearDrive.App.Dialogs.ConfirmCleanDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Confirm cleanup" Width="580" SizeToContent="Height" WindowStyle="None" AllowsTransparency="True"
+        Background="Transparent" ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        FontFamily="{StaticResource UiFont}" FontSize="13" Foreground="{DynamicResource Text}">
+  <Border Margin="18" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderStrong}" BorderThickness="1"
+          CornerRadius="16" Padding="24">
+    <Border.Effect>
+      <DropShadowEffect BlurRadius="32" ShadowDepth="8" Opacity="0.45" Color="{DynamicResource ShadowColor}"/>
+    </Border.Effect>
+    <StackPanel>
+      <TextBlock x:Name="TitleText" FontSize="20" FontWeight="SemiBold" Text="Clean selected items?"/>
+      <TextBlock x:Name="SubText" Style="{StaticResource BodyMuted}" Margin="0,5,0,0"
+                 Text="Only the categories listed below are touched. Everything else on your PC stays as it is."/>
+
+      <Border Background="{DynamicResource Surface2}" CornerRadius="10" Padding="6,4" Margin="0,16,0,0">
+        <ScrollViewer MaxHeight="250" VerticalScrollBarVisibility="Auto">
+          <StackPanel x:Name="ItemPanel" Margin="6,4"/>
+        </ScrollViewer>
+      </Border>
+
+      <Grid Margin="2,12,2,0">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <TextBlock Text="Total selected" Style="{StaticResource BodyMuted}" VerticalAlignment="Center"/>
+        <TextBlock x:Name="TotalText" Grid.Column="1" FontWeight="SemiBold" FontSize="15" Text="0 B"/>
+      </Grid>
+
+      <Border x:Name="ExtremePanel" Visibility="Collapsed" Background="{DynamicResource DangerSoft}"
+              BorderBrush="{DynamicResource Danger}" BorderThickness="1" CornerRadius="10" Padding="12,10" Margin="0,12,0,0">
+        <StackPanel>
+          <TextBlock x:Name="ExtremeTitle" FontWeight="SemiBold" Foreground="{DynamicResource Danger}" Text="Extreme items included"/>
+          <TextBlock x:Name="ExtremeText" Style="{StaticResource Body}" Margin="0,4,0,0"/>
+        </StackPanel>
+      </Border>
+
+      <StackPanel Margin="2,14,2,0">
+        <CheckBox x:Name="RestorePointCheck" Style="{StaticResource Check}" Content="Create a restore point first (recommended)"
+                  IsChecked="True" Margin="0,0,0,8" Visibility="Collapsed"/>
+        <CheckBox x:Name="DryRunCheck" Style="{StaticResource Check}" Content="Dry run — show what would be cleaned, delete nothing" Margin="0,0,0,8"/>
+        <CheckBox x:Name="RecycleCheck" Style="{StaticResource Check}"
+                  Content="Send to Recycle Bin instead of deleting (nothing is freed until you empty it)"/>
+      </StackPanel>
+
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+        <Button Content="Cancel" Style="{StaticResource GhostButton}" IsCancel="True" Click="Cancel_Click" Margin="0,0,10,0" MinWidth="92"/>
+        <Button x:Name="OkButton" Content="Clean now" Style="{StaticResource PrimaryButton}" Click="Ok_Click" MinWidth="118"/>
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</Window>

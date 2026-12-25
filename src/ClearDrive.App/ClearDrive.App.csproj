@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- WinForms is referenced only for the tray icon (NotifyIcon). Its global usings are NOT imported. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AssemblyName>ClearDrive</AssemblyName>
+    <RootNamespace>ClearDrive.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>1.0.0</Version>
+    <Product>ClearDrive</Product>
+    <AssemblyTitle>ClearDrive</AssemblyTitle>
+    <ApplicationIcon>Assets\ClearDrive.ico</ApplicationIcon>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+    <!--
+      Plain `dotnet build` is framework-dependent (works offline with the installed .NET 8 Desktop Runtime).
+      Release artifacts are published with explicit flags; see HANDOFF.md for the exact publish commands.
+    -->
+    <DebugType>none</DebugType>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ClearDrive.Core\ClearDrive.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets\ClearDrive.ico" />
+  </ItemGroup>
+</Project>

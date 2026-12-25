@@ -1,0 +1,2511 @@
+[
+ {
+  "id": "win-temp",
+  "name": "Windows Temp files",
+  "category": "Windows",
+  "tier": 1,
+  "paths": [
+   "%SystemRoot%\\Temp"
+  ],
+  "what": "Temporary files that Windows and installers left behind.",
+  "why": "Nothing here is needed after the program that made it closes; files still in use are skipped.",
+  "after": "Windows recreates what it needs.",
+  "action": "contents",
+  "requiresAdmin": true,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "user-temp",
+  "name": "Your Temp folder",
+  "category": "Windows",
+  "tier": 1,
+  "paths": [
+   "%TEMP%"
+  ],
+  "what": "Per-user temporary files from apps, installers and browsers.",
+  "why": "Safe once apps are closed; in-use files are skipped automatically.",
+  "after": "Apps recreate temp files on demand.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "recycle-bin",
+  "name": "Recycle Bin",
+  "category": "Windows",
+  "tier": 1,
+  "paths": [],
+  "what": "Files you already deleted, still taking space until emptied.",
+  "why": "Emptying is permanent — check nothing in there is wanted first.",
+  "after": "Space is freed immediately.",
+  "action": "recyclebin",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Medium"
+ },
+ {
+  "id": "thumbnails",
+  "name": "Thumbnail cache",
+  "category": "Windows",
+  "tier": 1,
+  "paths": [
+   "%LocalAppData%\\Microsoft\\Windows\\Explorer\\thumbcache_*.db"
+  ],
+  "what": "Cached preview images for Explorer folders.",
+  "why": "Pure cache; Explorer rebuilds it.",
+  "after": "Folders may show generic icons briefly while it rebuilds.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "inet-cache",
+  "name": "Legacy internet cache (INetCache)",
+  "category": "Windows",
+  "tier": 1,
+  "paths": [
+   "%LocalAppData%\\Microsoft\\Windows\\INetCache"
+  ],
+  "what": "Old-style web cache used by some installers and Windows components.",
+  "why": "Cache only — no cookies or saved logins live here.",
+  "after": "Apps fetch what they need again.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "themes-cached",
+  "name": "Cached desktop wallpapers",
+  "category": "Windows",
+  "tier": 1,
+  "paths": [
+   "%AppData%\\Microsoft\\Windows\\Themes\\CachedFiles"
+  ],
+  "what": "Copies of the current desktop wallpaper/slideshow images.",
+  "why": "Windows re-copies the active theme image from its original location.",
+  "after": "Wallpaper re-reads once; nothing changes visually.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "icon-cache",
+  "name": "Icon cache",
+  "category": "Windows",
+  "tier": 2,
+  "paths": [
+   "%LocalAppData%\\Microsoft\\Windows\\Explorer\\iconcache_*.db",
+   "%LocalAppData%\\IconCache.db"
+  ],
+  "what": "Cached app and file icons.",
+  "why": "Safe; also fixes wrong or blank icon glitches.",
+  "after": "Icons rebuild on the next Explorer start; a restart may be needed.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "font-cache",
+  "name": "Font cache",
+  "category": "Windows",
+  "tier": 2,
+  "paths": [
+   "%SystemRoot%\\ServiceProfiles\\LocalService\\AppData\\Local\\FontCache\\*",
+   "%LocalAppData%\\Microsoft\\Windows\\FontCache\\*"
+  ],
+  "what": "Cached font rendering data.",
+  "why": "Safe; Windows regenerates it.",
+  "after": "First app launches may be slightly slower.",
+  "action": "contents",
+  "requiresAdmin": true,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "dotnet-temp",
+  "name": "ASP.NET temporary files",
+  "category": "Windows",
+  "tier": 2,
+  "paths": [
+   "%SystemRoot%\\Microsoft.NET\\Framework64\\*\\Temporary ASP.NET Files",
+   "%SystemRoot%\\Microsoft.NET\\Framework\\*\\Temporary ASP.NET Files"
+  ],
+  "what": "Compiled-page leftovers from old ASP.NET / IIS runs.",
+  "why": "Only used while an ASP.NET app is actually running; it recompiles on demand.",
+  "after": "The next ASP.NET app start compiles again.",
+  "action": "contents",
+  "requiresAdmin": true,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "perf-logs",
+  "name": "Performance logs (PerfLogs)",
+  "category": "Windows",
+  "tier": 1,
+  "paths": [
+   "%SystemDrive%\\PerfLogs"
+  ],
+  "what": "Windows performance and diagnostic trace files.",
+  "why": "Diagnostic leftovers; nothing in Windows depends on them.",
+  "after": "New traces are written only when performance logging runs.",
+  "action": "contents",
+  "requiresAdmin": true,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "store-cache",
+  "name": "Microsoft Store cache",
+  "category": "Windows",
+  "tier": 2,
+  "paths": [
+   "%LocalAppData%\\Packages\\Microsoft.WindowsStore_*\\LocalCache"
+  ],
+  "what": "Store app cache.",
+  "why": "Safe; also the standard Store glitch fix (wsreset).",
+  "after": "Store re-downloads artwork and metadata.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "start-cache",
+  "name": "Start menu / search cache",
+  "category": "Windows",
+  "tier": 2,
+  "paths": [
+   "%LocalAppData%\\Packages\\Microsoft.Windows.StartMenuExperienceHost_*\\LocalState",
+   "%LocalAppData%\\Packages\\MicrosoftWindows.Client.CBS_*\\LocalState\\EBWebView"
+  ],
+  "what": "Start/search UI caches.",
+  "why": "Regenerable.",
+  "after": "The Start menu may rebuild its layout cache once.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "xbox-cache",
+  "name": "Xbox / Gaming Services cache",
+  "category": "Gaming",
+  "tier": 2,
+  "paths": [
+   "%LocalAppData%\\Packages\\Microsoft.GamingApp_*\\LocalCache",
+   "%LocalAppData%\\Packages\\Microsoft.XboxGamingOverlay_*\\LocalCache"
+  ],
+  "what": "Xbox app and Game Bar caches.",
+  "why": "Regenerable; your sign-in is kept.",
+  "after": "Artwork and metadata re-download.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "uwp-caches",
+  "name": "Store-app temp & web caches",
+  "category": "Windows",
+  "tier": 2,
+  "paths": [
+   "%LocalAppData%\\Packages\\*\\TempState",
+   "%LocalAppData%\\Packages\\*\\AC\\INetCache",
+   "%LocalAppData%\\Packages\\*\\AC\\Temp"
+  ],
+  "what": "Temporary files and web caches that Microsoft Store apps (WhatsApp, Spotify, Xbox, …) leave behind.",
+  "why": "Only scratch and web-cache folders inside each app's private data; app settings and chats are not touched.",
+  "after": "Apps re-fetch what they need on next use.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "windows-old",
+  "name": "Previous Windows installation (Windows.old)",
+  "category": "Windows",
+  "tier": 3,
+  "paths": [
+   "%SystemDrive%\\Windows.old"
+  ],
+  "what": "Your entire previous Windows after a major upgrade — often 10–30 GB.",
+  "why": "Deleting removes the option to roll back to the old version.",
+  "after": "The old version can't be restored afterwards.",
+  "action": "folder",
+  "requiresAdmin": true,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "High"
+ },
+ {
+  "id": "win-upgrade-leftovers",
+  "name": "Upgrade leftovers ($Windows.~BT / ~WS / ESD)",
+  "category": "Windows",
+  "tier": 3,
+  "paths": [
+   "%SystemDrive%\\$Windows.~BT",
+   "%SystemDrive%\\$Windows.~WS",
+   "%SystemDrive%\\ESD"
+  ],
+  "what": "Staging folders from Windows upgrades and install-media creation.",
+  "why": "Safe once the upgrade has finished and you don't need install media.",
+  "after": "Windows recreates them at the next upgrade.",
+  "action": "folder",
+  "requiresAdmin": true,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Medium"
+ },
+ {
+  "id": "win-logs",
+  "name": "Windows setup & servicing logs",
+  "category": "Diagnostics",
+  "tier": 2,
+  "paths": [
+   "%SystemRoot%\\Logs\\CBS",
+   "%SystemRoot%\\Logs\\DISM",
+   "%SystemRoot%\\Panther",
+   "%SystemRoot%\\inf\\setupapi*.log"
+  ],
+  "what": "Install, upgrade and servicing logs — sometimes gigabytes after updates.",
+  "why": "History only; Windows doesn't need them to run.",
+  "after": "New servicing writes new logs.",
+  "action": "contents",
+  "requiresAdmin": true,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "wer",
+  "name": "Windows Error Reporting",
+  "category": "Diagnostics",
+  "tier": 1,
+  "paths": [
+   "%ProgramData%\\Microsoft\\Windows\\WER\\ReportArchive",
+   "%ProgramData%\\Microsoft\\Windows\\WER\\ReportQueue",
+   "%LocalAppData%\\Microsoft\\Windows\\WER"
+  ],
+  "what": "Crash report archives that were sent or queued for Microsoft.",
+  "why": "Old reports are of no use unless you are debugging one specific crash.",
+  "after": "New crashes create new reports.",
+  "action": "contents",
+  "requiresAdmin": true,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "crash-dumps",
+  "name": "App crash dumps",
+  "category": "Diagnostics",
+  "tier": 1,
+  "paths": [
+   "%LocalAppData%\\CrashDumps"
+  ],
+  "what": "Memory dumps from crashed apps, often hundreds of MB each.",
+  "why": "Only useful for debugging that exact crash.",
+  "after": "Nothing; new crashes may create new dumps.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "memory-dumps",
+  "name": "System memory dumps",
+  "category": "Diagnostics",
+  "tier": 2,
+  "paths": [
+   "%SystemRoot%\\MEMORY.DMP",
+   "%SystemRoot%\\Minidump"
+  ],
+  "what": "Blue-screen memory dumps; MEMORY.DMP can be many GB.",
+  "why": "Keep only if you are actively debugging blue screens.",
+  "after": "The next blue screen creates a fresh dump.",
+  "action": "folder",
+  "requiresAdmin": true,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "livekernel",
+  "name": "Live kernel reports",
+  "category": "Diagnostics",
+  "tier": 2,
+  "paths": [
+   "%SystemRoot%\\LiveKernelReports"
+  ],
+  "what": "Watchdog reports for GPU and driver hangs.",
+  "why": "Diagnostic leftovers.",
+  "after": "Regenerated only if the hang happens again.",
+  "action": "contents",
+  "requiresAdmin": true,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "sqm-telemetry",
+  "name": "Diagnostic data (telemetry store)",
+  "category": "Diagnostics",
+  "tier": 2,
+  "paths": [
+   "%ProgramData%\\Microsoft\\Diagnosis"
+  ],
+  "what": "Windows diagnostic/telemetry files queued or kept locally — can grow to hundreds of MB.",
+  "why": "Only usage statistics for Microsoft; nothing here affects how Windows works.",
+  "after": "New diagnostic data accumulates again.",
+  "action": "contents",
+  "requiresAdmin": true,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "installer-dumps",
+  "name": "Installer crash dumps",
+  "category": "Diagnostics",
+  "tier": 1,
+  "paths": [
+   "%ProgramData%\\Intel\\GFXInstaller\\Installer\\*.dmp",
+   "%ProgramData%\\*\\*.dmp"
+  ],
+  "what": "Crash dumps left by installers (an Intel graphics one was 454 MB).",
+  "why": "Pure diagnostics.",
+  "after": "Nothing.",
+  "action": "contents",
+  "requiresAdmin": true,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "prefetch",
+  "name": "Prefetch data",
+  "category": "Windows",
+  "tier": 3,
+  "paths": [
+   "%SystemRoot%\\Prefetch"
+  ],
+  "what": "Launch traces Windows uses to start programs faster.",
+  "why": "Deleting usually makes program launches slower, not faster — listed for completeness.",
+  "after": "Windows relearns over days.",
+  "action": "contents",
+  "requiresAdmin": true,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Medium"
+ },
+ {
+  "id": "search-index",
+  "name": "Windows Search index",
+  "category": "Windows",
+  "tier": 3,
+  "paths": [
+   "%ProgramData%\\Microsoft\\Search\\Data\\Applications\\Windows\\Windows.edb"
+  ],
+  "what": "The file-content search database; can grow to several GB.",
+  "why": "Deleting forces a full re-index; search is incomplete meanwhile.",
+  "after": "Rebuilds over hours with high disk use.",
+  "action": "folder",
+  "requiresAdmin": true,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Medium"
+ },
+ {
+  "id": "delivery-opt",
+  "name": "Delivery Optimization cache",
+  "category": "Windows Update",
+  "tier": 1,
+  "paths": [
+   "%SystemRoot%\\SoftwareDistribution\\DeliveryOptimization\\Cache",
+   "%SystemRoot%\\ServiceProfiles\\NetworkService\\AppData\\Local\\Microsoft\\Windows\\DeliveryOptimization\\Cache"
+  ],
+  "what": "Update pieces Windows caches to share peer-to-peer with other PCs on your network.",
+  "why": "This is only the sharing cache, not the updates themselves.",
+  "after": "Windows re-caches pieces if it needs them.",
+  "action": "contents",
+  "requiresAdmin": true,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "update-logs",
+  "name": "Update logs",
+  "category": "Windows Update",
+  "tier": 2,
+  "paths": [
+   "%SystemRoot%\\Logs\\WindowsUpdate",
+   "%ProgramData%\\USOShared\\Logs"
+  ],
+  "what": "Windows Update and Update Orchestrator log files.",
+  "why": "History only.",
+  "after": "New logs are written with the next update.",
+  "action": "contents",
+  "requiresAdmin": true,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "update-downloads",
+  "name": "Downloaded update files (SoftwareDistribution)",
+  "category": "Windows Update",
+  "tier": 3,
+  "paths": [
+   "%SystemRoot%\\SoftwareDistribution\\Download"
+  ],
+  "what": "Updates already downloaded but not yet installed — can be 5+ GB.",
+  "why": "Deleting is safe for Windows but wasteful: it re-downloads unless updates are paused, and security fixes stay uninstalled meanwhile.",
+  "after": "Pause updates after, or expect a re-download.",
+  "action": "contents",
+  "requiresAdmin": true,
+  "minAgeDays": 0,
+  "command": "net stop wuauserv & net stop bits",
+  "risk": "High"
+ },
+ {
+  "id": "update-cleanup",
+  "name": "Windows Update Cleanup (DISM)",
+  "category": "Windows Update",
+  "tier": 2,
+  "paths": [],
+  "what": "Superseded update components inside the component store (WinSxS).",
+  "why": "The supported way to shrink WinSxS — never delete WinSxS by hand.",
+  "after": "Older updates can no longer be uninstalled.",
+  "action": "command",
+  "requiresAdmin": true,
+  "minAgeDays": 0,
+  "command": "DISM /Online /Cleanup-Image /StartComponentCleanup",
+  "risk": "Low"
+ },
+ {
+  "id": "component-resetbase",
+  "name": "Component store ResetBase (aggressive)",
+  "category": "Windows Update",
+  "tier": 3,
+  "paths": [],
+  "what": "Removes every superseded component version permanently.",
+  "why": "Frees the most WinSxS space but makes all installed updates permanent.",
+  "after": "Installed updates can never be uninstalled afterwards.",
+  "action": "command",
+  "requiresAdmin": true,
+  "minAgeDays": 0,
+  "command": "DISM /Online /Cleanup-Image /StartComponentCleanup /ResetBase",
+  "risk": "High"
+ },
+ {
+  "id": "driver-packages",
+  "name": "Old driver packages",
+  "category": "Drivers",
+  "tier": 2,
+  "paths": [],
+  "what": "Previous versions of device drivers that Windows keeps for rollback.",
+  "why": "Disk Cleanup / pnputil remove old versions and keep the current one.",
+  "after": "You can't roll back to the removed driver versions.",
+  "action": "command",
+  "requiresAdmin": true,
+  "minAgeDays": 0,
+  "command": "cleanmgr /sageset:1",
+  "risk": "Low"
+ },
+ {
+  "id": "nvidia-downloads",
+  "name": "NVIDIA GeForce Experience driver downloads",
+  "category": "Drivers",
+  "tier": 2,
+  "paths": [
+   "%ProgramData%\\NVIDIA Corporation\\Downloader"
+  ],
+  "what": "Driver installers GeForce Experience downloaded and kept after installing.",
+  "why": "Re-downloadable any time; only delete if you are not about to reinstall a driver offline.",
+  "after": "GeForce Experience downloads again when needed.",
+  "action": "contents",
+  "requiresAdmin": true,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "driver-extract",
+  "name": "Driver extraction folders (C:\\NVIDIA, C:\\AMD, C:\\Intel)",
+  "category": "Drivers",
+  "tier": 2,
+  "paths": [
+   "%SystemDrive%\\NVIDIA",
+   "%SystemDrive%\\AMD",
+   "%SystemDrive%\\Intel",
+   "%SystemDrive%\\Drivers"
+  ],
+  "what": "Setup files that graphics and chipset installers unpacked to the drive root.",
+  "why": "Leftovers once the driver is installed. Check first that you didn't put your own files inside.",
+  "after": "The next driver install unpacks fresh copies.",
+  "action": "folder",
+  "requiresAdmin": true,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Medium"
+ },
+ {
+  "id": "driverstore-temp",
+  "name": "DriverStore Temp staging duplicates",
+  "category": "Drivers",
+  "tier": 3,
+  "paths": [
+   "%SystemRoot%\\System32\\DriverStore\\Temp"
+  ],
+  "what": "Temporary driver staging copies left after driver installs (one Intel GPU copy was 1.97 GB).",
+  "why": "Only clear after verifying the real driver exists in DriverStore\\FileRepository; may need takeown.",
+  "after": "Windows recreates staging at the next driver install.",
+  "action": "contents",
+  "requiresAdmin": true,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Medium"
+ },
+ {
+  "id": "defender-quarantine",
+  "name": "Defender quarantine",
+  "category": "Security",
+  "tier": 3,
+  "paths": [
+   "%ProgramData%\\Microsoft\\Windows Defender\\Quarantine"
+  ],
+  "what": "Malware Defender caught and isolated — sometimes close to 1 GB.",
+  "why": "Review it in Windows Security › Protection history first so you know what was caught; remove it there, not by hand.",
+  "after": "Quarantined items are gone permanently.",
+  "action": "settings",
+  "requiresAdmin": true,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "High"
+ },
+ {
+  "id": "defender-history",
+  "name": "Defender scan history",
+  "category": "Security",
+  "tier": 2,
+  "paths": [
+   "%ProgramData%\\Microsoft\\Windows Defender\\Scans\\History"
+  ],
+  "what": "Old Defender scan results and detection records.",
+  "why": "History only; current protection and definitions are untouched.",
+  "after": "The history list empties.",
+  "action": "contents",
+  "requiresAdmin": true,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "onedrive-logs",
+  "name": "OneDrive logs & setup leftovers",
+  "category": "Cloud",
+  "tier": 2,
+  "paths": [
+   "%LocalAppData%\\Microsoft\\OneDrive\\logs",
+   "%LocalAppData%\\Microsoft\\OneDrive\\setup\\logs"
+  ],
+  "what": "OneDrive sync logs and setup leftovers.",
+  "why": "Logs only; your synced files are untouched.",
+  "after": "New logs are written as needed.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "dropbox-cache",
+  "name": "Dropbox cache",
+  "category": "Cloud",
+  "tier": 2,
+  "paths": [
+   "%UserProfile%\\Dropbox\\.dropbox.cache",
+   "%LocalAppData%\\Dropbox\\Cache"
+  ],
+  "what": "Dropbox's local file cache of items being synced.",
+  "why": "Dropbox re-creates it; synced files in the cloud are untouched.",
+  "after": "Dropbox may re-scan files once.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "chrome-cache",
+  "name": "Google Chrome cache",
+  "category": "Browsers",
+  "tier": 1,
+  "paths": [
+   "%LocalAppData%\\Google\\Chrome\\User Data\\*\\Cache",
+   "%LocalAppData%\\Google\\Chrome\\User Data\\*\\Code Cache",
+   "%LocalAppData%\\Google\\Chrome\\User Data\\*\\GPUCache",
+   "%LocalAppData%\\Google\\Chrome\\User Data\\*\\Service Worker\\CacheStorage",
+   "%LocalAppData%\\Google\\Chrome\\User Data\\component_crx_cache",
+   "%LocalAppData%\\Google\\Chrome\\User Data\\GrShaderCache",
+   "%LocalAppData%\\Google\\Chrome\\User Data\\ShaderCache"
+  ],
+  "what": "Google Chrome page, code and GPU caches across all profiles.",
+  "why": "Bookmarks, passwords, history and open sessions are kept — only regenerable cache goes.",
+  "after": "Sites load slightly slower once while caches rebuild.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "chrome-models",
+  "name": "Google Chrome on-device AI / model data",
+  "category": "Browsers",
+  "tier": 2,
+  "paths": [
+   "%LocalAppData%\\Google\\Chrome\\User Data\\optimization_guide_model_store",
+   "%LocalAppData%\\Google\\Chrome\\User Data\\ProvenanceData",
+   "%LocalAppData%\\Google\\Chrome\\User Data\\WasmTtsEngine",
+   "%LocalAppData%\\Google\\Chrome\\User Data\\OnDeviceHeadSuggestModel"
+  ],
+  "what": "Downloaded machine-learning models Google Chrome keeps locally (often 100–300 MB).",
+  "why": "Features re-download models when they are used.",
+  "after": "On-device features may pause until the models re-download.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "edge-cache",
+  "name": "Microsoft Edge cache",
+  "category": "Browsers",
+  "tier": 1,
+  "paths": [
+   "%LocalAppData%\\Microsoft\\Edge\\User Data\\*\\Cache",
+   "%LocalAppData%\\Microsoft\\Edge\\User Data\\*\\Code Cache",
+   "%LocalAppData%\\Microsoft\\Edge\\User Data\\*\\GPUCache",
+   "%LocalAppData%\\Microsoft\\Edge\\User Data\\*\\Service Worker\\CacheStorage",
+   "%LocalAppData%\\Microsoft\\Edge\\User Data\\component_crx_cache",
+   "%LocalAppData%\\Microsoft\\Edge\\User Data\\GrShaderCache",
+   "%LocalAppData%\\Microsoft\\Edge\\User Data\\ShaderCache"
+  ],
+  "what": "Microsoft Edge page, code and GPU caches across all profiles.",
+  "why": "Bookmarks, passwords, history and open sessions are kept — only regenerable cache goes.",
+  "after": "Sites load slightly slower once while caches rebuild.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "edge-models",
+  "name": "Microsoft Edge on-device AI / model data",
+  "category": "Browsers",
+  "tier": 2,
+  "paths": [
+   "%LocalAppData%\\Microsoft\\Edge\\User Data\\optimization_guide_model_store",
+   "%LocalAppData%\\Microsoft\\Edge\\User Data\\ProvenanceData",
+   "%LocalAppData%\\Microsoft\\Edge\\User Data\\WasmTtsEngine",
+   "%LocalAppData%\\Microsoft\\Edge\\User Data\\OnDeviceHeadSuggestModel"
+  ],
+  "what": "Downloaded machine-learning models Microsoft Edge keeps locally (often 100–300 MB).",
+  "why": "Features re-download models when they are used.",
+  "after": "On-device features may pause until the models re-download.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "brave-cache",
+  "name": "Brave cache",
+  "category": "Browsers",
+  "tier": 1,
+  "paths": [
+   "%LocalAppData%\\BraveSoftware\\Brave-Browser\\User Data\\*\\Cache",
+   "%LocalAppData%\\BraveSoftware\\Brave-Browser\\User Data\\*\\Code Cache",
+   "%LocalAppData%\\BraveSoftware\\Brave-Browser\\User Data\\*\\GPUCache",
+   "%LocalAppData%\\BraveSoftware\\Brave-Browser\\User Data\\*\\Service Worker\\CacheStorage",
+   "%LocalAppData%\\BraveSoftware\\Brave-Browser\\User Data\\component_crx_cache",
+   "%LocalAppData%\\BraveSoftware\\Brave-Browser\\User Data\\GrShaderCache",
+   "%LocalAppData%\\BraveSoftware\\Brave-Browser\\User Data\\ShaderCache"
+  ],
+  "what": "Brave page, code and GPU caches across all profiles.",
+  "why": "Bookmarks, passwords, history and open sessions are kept — only regenerable cache goes.",
+  "after": "Sites load slightly slower once while caches rebuild.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "brave-models",
+  "name": "Brave on-device AI / model data",
+  "category": "Browsers",
+  "tier": 2,
+  "paths": [
+   "%LocalAppData%\\BraveSoftware\\Brave-Browser\\User Data\\optimization_guide_model_store",
+   "%LocalAppData%\\BraveSoftware\\Brave-Browser\\User Data\\ProvenanceData",
+   "%LocalAppData%\\BraveSoftware\\Brave-Browser\\User Data\\WasmTtsEngine",
+   "%LocalAppData%\\BraveSoftware\\Brave-Browser\\User Data\\OnDeviceHeadSuggestModel"
+  ],
+  "what": "Downloaded machine-learning models Brave keeps locally (often 100–300 MB).",
+  "why": "Features re-download models when they are used.",
+  "after": "On-device features may pause until the models re-download.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "vivaldi-cache",
+  "name": "Vivaldi cache",
+  "category": "Browsers",
+  "tier": 1,
+  "paths": [
+   "%LocalAppData%\\Vivaldi\\User Data\\*\\Cache",
+   "%LocalAppData%\\Vivaldi\\User Data\\*\\Code Cache",
+   "%LocalAppData%\\Vivaldi\\User Data\\*\\GPUCache",
+   "%LocalAppData%\\Vivaldi\\User Data\\*\\Service Worker\\CacheStorage",
+   "%LocalAppData%\\Vivaldi\\User Data\\component_crx_cache",
+   "%LocalAppData%\\Vivaldi\\User Data\\GrShaderCache",
+   "%LocalAppData%\\Vivaldi\\User Data\\ShaderCache"
+  ],
+  "what": "Vivaldi page, code and GPU caches across all profiles.",
+  "why": "Bookmarks, passwords, history and open sessions are kept — only regenerable cache goes.",
+  "after": "Sites load slightly slower once while caches rebuild.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "vivaldi-models",
+  "name": "Vivaldi on-device AI / model data",
+  "category": "Browsers",
+  "tier": 2,
+  "paths": [
+   "%LocalAppData%\\Vivaldi\\User Data\\optimization_guide_model_store",
+   "%LocalAppData%\\Vivaldi\\User Data\\ProvenanceData",
+   "%LocalAppData%\\Vivaldi\\User Data\\WasmTtsEngine",
+   "%LocalAppData%\\Vivaldi\\User Data\\OnDeviceHeadSuggestModel"
+  ],
+  "what": "Downloaded machine-learning models Vivaldi keeps locally (often 100–300 MB).",
+  "why": "Features re-download models when they are used.",
+  "after": "On-device features may pause until the models re-download.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "chromium-cache",
+  "name": "Chromium cache",
+  "category": "Browsers",
+  "tier": 1,
+  "paths": [
+   "%LocalAppData%\\Chromium\\User Data\\*\\Cache",
+   "%LocalAppData%\\Chromium\\User Data\\*\\Code Cache",
+   "%LocalAppData%\\Chromium\\User Data\\*\\GPUCache",
+   "%LocalAppData%\\Chromium\\User Data\\*\\Service Worker\\CacheStorage",
+   "%LocalAppData%\\Chromium\\User Data\\component_crx_cache",
+   "%LocalAppData%\\Chromium\\User Data\\GrShaderCache",
+   "%LocalAppData%\\Chromium\\User Data\\ShaderCache"
+  ],
+  "what": "Chromium page, code and GPU caches across all profiles.",
+  "why": "Bookmarks, passwords, history and open sessions are kept — only regenerable cache goes.",
+  "after": "Sites load slightly slower once while caches rebuild.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "chromium-models",
+  "name": "Chromium on-device AI / model data",
+  "category": "Browsers",
+  "tier": 2,
+  "paths": [
+   "%LocalAppData%\\Chromium\\User Data\\optimization_guide_model_store",
+   "%LocalAppData%\\Chromium\\User Data\\ProvenanceData",
+   "%LocalAppData%\\Chromium\\User Data\\WasmTtsEngine",
+   "%LocalAppData%\\Chromium\\User Data\\OnDeviceHeadSuggestModel"
+  ],
+  "what": "Downloaded machine-learning models Chromium keeps locally (often 100–300 MB).",
+  "why": "Features re-download models when they are used.",
+  "after": "On-device features may pause until the models re-download.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "yandex-cache",
+  "name": "Yandex Browser cache",
+  "category": "Browsers",
+  "tier": 1,
+  "paths": [
+   "%LocalAppData%\\Yandex\\YandexBrowser\\User Data\\*\\Cache",
+   "%LocalAppData%\\Yandex\\YandexBrowser\\User Data\\*\\Code Cache",
+   "%LocalAppData%\\Yandex\\YandexBrowser\\User Data\\*\\GPUCache",
+   "%LocalAppData%\\Yandex\\YandexBrowser\\User Data\\*\\Service Worker\\CacheStorage",
+   "%LocalAppData%\\Yandex\\YandexBrowser\\User Data\\component_crx_cache",
+   "%LocalAppData%\\Yandex\\YandexBrowser\\User Data\\GrShaderCache",
+   "%LocalAppData%\\Yandex\\YandexBrowser\\User Data\\ShaderCache"
+  ],
+  "what": "Yandex Browser page, code and GPU caches across all profiles.",
+  "why": "Bookmarks, passwords, history and open sessions are kept — only regenerable cache goes.",
+  "after": "Sites load slightly slower once while caches rebuild.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "yandex-models",
+  "name": "Yandex Browser on-device AI / model data",
+  "category": "Browsers",
+  "tier": 2,
+  "paths": [
+   "%LocalAppData%\\Yandex\\YandexBrowser\\User Data\\optimization_guide_model_store",
+   "%LocalAppData%\\Yandex\\YandexBrowser\\User Data\\ProvenanceData",
+   "%LocalAppData%\\Yandex\\YandexBrowser\\User Data\\WasmTtsEngine",
+   "%LocalAppData%\\Yandex\\YandexBrowser\\User Data\\OnDeviceHeadSuggestModel"
+  ],
+  "what": "Downloaded machine-learning models Yandex Browser keeps locally (often 100–300 MB).",
+  "why": "Features re-download models when they are used.",
+  "after": "On-device features may pause until the models re-download.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "arc-cache",
+  "name": "Arc cache",
+  "category": "Browsers",
+  "tier": 1,
+  "paths": [
+   "%LocalAppData%\\Packages\\TheBrowserCompany.Arc_*\\LocalCache\\Local\\Arc\\User Data\\*\\Cache",
+   "%LocalAppData%\\Packages\\TheBrowserCompany.Arc_*\\LocalCache\\Local\\Arc\\User Data\\*\\Code Cache",
+   "%LocalAppData%\\Packages\\TheBrowserCompany.Arc_*\\LocalCache\\Local\\Arc\\User Data\\*\\GPUCache",
+   "%LocalAppData%\\Packages\\TheBrowserCompany.Arc_*\\LocalCache\\Local\\Arc\\User Data\\*\\Service Worker\\CacheStorage",
+   "%LocalAppData%\\Packages\\TheBrowserCompany.Arc_*\\LocalCache\\Local\\Arc\\User Data\\component_crx_cache",
+   "%LocalAppData%\\Packages\\TheBrowserCompany.Arc_*\\LocalCache\\Local\\Arc\\User Data\\GrShaderCache",
+   "%LocalAppData%\\Packages\\TheBrowserCompany.Arc_*\\LocalCache\\Local\\Arc\\User Data\\ShaderCache"
+  ],
+  "what": "Arc page, code and GPU caches across all profiles.",
+  "why": "Bookmarks, passwords, history and open sessions are kept — only regenerable cache goes.",
+  "after": "Sites load slightly slower once while caches rebuild.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "arc-models",
+  "name": "Arc on-device AI / model data",
+  "category": "Browsers",
+  "tier": 2,
+  "paths": [
+   "%LocalAppData%\\Packages\\TheBrowserCompany.Arc_*\\LocalCache\\Local\\Arc\\User Data\\optimization_guide_model_store",
+   "%LocalAppData%\\Packages\\TheBrowserCompany.Arc_*\\LocalCache\\Local\\Arc\\User Data\\ProvenanceData",
+   "%LocalAppData%\\Packages\\TheBrowserCompany.Arc_*\\LocalCache\\Local\\Arc\\User Data\\WasmTtsEngine",
+   "%LocalAppData%\\Packages\\TheBrowserCompany.Arc_*\\LocalCache\\Local\\Arc\\User Data\\OnDeviceHeadSuggestModel"
+  ],
+  "what": "Downloaded machine-learning models Arc keeps locally (often 100–300 MB).",
+  "why": "Features re-download models when they are used.",
+  "after": "On-device features may pause until the models re-download.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "opera-cache",
+  "name": "Opera cache",
+  "category": "Browsers",
+  "tier": 1,
+  "paths": [
+   "%AppData%\\Opera Software\\Opera Stable\\Cache",
+   "%AppData%\\Opera Software\\Opera Stable\\Code Cache",
+   "%AppData%\\Opera Software\\Opera Stable\\GPUCache",
+   "%AppData%\\Opera Software\\Opera Stable\\Service Worker\\CacheStorage",
+   "%AppData%\\Opera Software\\Opera Stable\\ShaderCache",
+   "%AppData%\\Opera Software\\Opera Stable\\GrShaderCache",
+   "%LocalAppData%\\Opera Software\\Opera Stable\\Cache",
+   "%LocalAppData%\\Opera Software\\Opera Stable\\Code Cache",
+   "%LocalAppData%\\Opera Software\\Opera Stable\\GPUCache",
+   "%LocalAppData%\\Opera Software\\Opera Stable\\Service Worker\\CacheStorage",
+   "%LocalAppData%\\Opera Software\\Opera Stable\\ShaderCache",
+   "%LocalAppData%\\Opera Software\\Opera Stable\\GrShaderCache"
+  ],
+  "what": "Opera page, code and GPU caches.",
+  "why": "Bookmarks, passwords and sessions are kept — only regenerable cache goes.",
+  "after": "Sites load slightly slower once while caches rebuild.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "operagx-cache",
+  "name": "Opera GX cache",
+  "category": "Browsers",
+  "tier": 1,
+  "paths": [
+   "%AppData%\\Opera Software\\Opera GX Stable\\Cache",
+   "%AppData%\\Opera Software\\Opera GX Stable\\Code Cache",
+   "%AppData%\\Opera Software\\Opera GX Stable\\GPUCache",
+   "%AppData%\\Opera Software\\Opera GX Stable\\Service Worker\\CacheStorage",
+   "%AppData%\\Opera Software\\Opera GX Stable\\ShaderCache",
+   "%AppData%\\Opera Software\\Opera GX Stable\\GrShaderCache",
+   "%LocalAppData%\\Opera Software\\Opera GX Stable\\Cache",
+   "%LocalAppData%\\Opera Software\\Opera GX Stable\\Code Cache",
+   "%LocalAppData%\\Opera Software\\Opera GX Stable\\GPUCache",
+   "%LocalAppData%\\Opera Software\\Opera GX Stable\\Service Worker\\CacheStorage",
+   "%LocalAppData%\\Opera Software\\Opera GX Stable\\ShaderCache",
+   "%LocalAppData%\\Opera Software\\Opera GX Stable\\GrShaderCache"
+  ],
+  "what": "Opera GX page, code and GPU caches.",
+  "why": "Bookmarks, passwords and sessions are kept — only regenerable cache goes.",
+  "after": "Sites load slightly slower once while caches rebuild.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "opera-models",
+  "name": "Opera on-device AI / model data",
+  "category": "Browsers",
+  "tier": 2,
+  "paths": [
+   "%AppData%\\Opera Software\\Opera Stable\\optimization_guide_model_store",
+   "%AppData%\\Opera Software\\Opera Stable\\WasmTtsEngine",
+   "%AppData%\\Opera Software\\Opera Stable\\OnDeviceHeadSuggestModel"
+  ],
+  "what": "Downloaded machine-learning models Opera keeps locally.",
+  "why": "Features re-download models when they are used.",
+  "after": "On-device features may pause until the models re-download.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "firefox-cache",
+  "name": "Firefox cache",
+  "category": "Browsers",
+  "tier": 1,
+  "paths": [
+   "%LocalAppData%\\Mozilla\\Firefox\\Profiles\\*\\cache2",
+   "%LocalAppData%\\Mozilla\\Firefox\\Profiles\\*\\startupCache",
+   "%LocalAppData%\\Mozilla\\Firefox\\Profiles\\*\\jumpListCache"
+  ],
+  "what": "Firefox page and startup caches for all profiles.",
+  "why": "Profile data (bookmarks, passwords, logins) is untouched.",
+  "after": "Sites reload fresh once.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "firefox-extra",
+  "name": "Firefox thumbnails & safe-browsing cache",
+  "category": "Browsers",
+  "tier": 2,
+  "paths": [
+   "%AppData%\\Mozilla\\Firefox\\Profiles\\*\\thumbnails",
+   "%AppData%\\Mozilla\\Firefox\\Profiles\\*\\safebrowsing",
+   "%AppData%\\Mozilla\\Firefox\\Profiles\\*\\datareporting\\archived"
+  ],
+  "what": "Cached page thumbnails and the downloaded safe-browsing lists Firefox keeps per profile.",
+  "why": "Regenerable; bookmarks, passwords and history stay.",
+  "after": "Thumbnails and lists rebuild over time.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "electron-caches",
+  "name": "Desktop app web caches (Electron)",
+  "category": "Apps",
+  "tier": 1,
+  "paths": [
+   "%AppData%\\*\\Cache",
+   "%AppData%\\*\\Code Cache",
+   "%AppData%\\*\\GPUCache",
+   "%AppData%\\*\\DawnCache",
+   "%AppData%\\*\\Crashpad",
+   "%LocalAppData%\\*\\Cache",
+   "%LocalAppData%\\*\\Code Cache",
+   "%LocalAppData%\\*\\GPUCache"
+  ],
+  "what": "Browser-engine caches that Discord, Slack, VS Code, Notion, Postman and many other desktop apps keep.",
+  "why": "Only folders literally named Cache / Code Cache / GPUCache / Crashpad; logins, settings and data live elsewhere.",
+  "after": "Apps fetch what they need again; first launch may be slightly slower.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "discord-cache",
+  "name": "Discord cache",
+  "category": "Apps",
+  "tier": 1,
+  "paths": [
+   "%AppData%\\discord\\Cache",
+   "%AppData%\\discord\\Code Cache",
+   "%AppData%\\discord\\GPUCache"
+  ],
+  "what": "Discord media and code cache.",
+  "why": "Chats live server-side.",
+  "after": "Media re-downloads.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "discord-old",
+  "name": "Old Discord versions",
+  "category": "Apps",
+  "tier": 2,
+  "paths": [
+   "%LocalAppData%\\Discord\\app-*"
+  ],
+  "what": "Previous Discord builds left behind after updates (each roughly 500 MB).",
+  "why": "Keep only the newest app-* folder; close Discord first.",
+  "after": "Nothing — the current version keeps working.",
+  "action": "folder",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Medium"
+ },
+ {
+  "id": "slack-cache",
+  "name": "Slack cache",
+  "category": "Apps",
+  "tier": 1,
+  "paths": [
+   "%AppData%\\Slack\\Cache",
+   "%AppData%\\Slack\\Code Cache",
+   "%AppData%\\Slack\\Service Worker\\CacheStorage"
+  ],
+  "what": "Slack workspace cache.",
+  "why": "Messages are server-side.",
+  "after": "Files and media re-download.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "slack-old",
+  "name": "Old Slack versions",
+  "category": "Apps",
+  "tier": 2,
+  "paths": [
+   "%LocalAppData%\\Slack\\app-*"
+  ],
+  "what": "Previous Slack builds kept after updates (each can be several hundred MB).",
+  "why": "Keep only the newest app-* folder; close Slack first.",
+  "after": "Nothing — the current version keeps working.",
+  "action": "folder",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Medium"
+ },
+ {
+  "id": "spotify-cache",
+  "name": "Spotify cache",
+  "category": "Apps",
+  "tier": 1,
+  "paths": [
+   "%LocalAppData%\\Spotify\\Storage",
+   "%LocalAppData%\\Spotify\\Data"
+  ],
+  "what": "Streamed-song cache.",
+  "why": "Offline downloads are stored separately — this is the stream cache.",
+  "after": "Songs re-stream and re-cache.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "telegram-cache",
+  "name": "Telegram cache",
+  "category": "Apps",
+  "tier": 2,
+  "paths": [
+   "%AppData%\\Telegram Desktop\\tdata\\user_data\\cache",
+   "%AppData%\\Telegram Desktop\\tdata\\temp"
+  ],
+  "what": "Telegram media cache.",
+  "why": "Cloud chats re-download; local-only files are stored elsewhere.",
+  "after": "Media re-downloads when viewed.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "zoom-cache",
+  "name": "Zoom cache & logs",
+  "category": "Apps",
+  "tier": 1,
+  "paths": [
+   "%AppData%\\Zoom\\data",
+   "%AppData%\\Zoom\\logs"
+  ],
+  "what": "Zoom meeting cache and logs.",
+  "why": "Recordings are stored separately (Documents\\Zoom).",
+  "after": "Nothing important.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "whatsapp-cache",
+  "name": "WhatsApp cache",
+  "category": "Apps",
+  "tier": 2,
+  "paths": [
+   "%LocalAppData%\\Packages\\5319275A.WhatsAppDesktop_*\\LocalCache"
+  ],
+  "what": "WhatsApp desktop cache.",
+  "why": "Chats sync from your phone.",
+  "after": "Media re-downloads.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "skype-cache",
+  "name": "Skype cache",
+  "category": "Apps",
+  "tier": 1,
+  "paths": [
+   "%LocalAppData%\\Packages\\Microsoft.SkypeApp_*\\LocalCache"
+  ],
+  "what": "Skype desktop cache.",
+  "why": "Chats and contacts are server-side.",
+  "after": "Media re-downloads.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "ea-cache",
+  "name": "EA app cache & logs",
+  "category": "Apps",
+  "tier": 1,
+  "paths": [
+   "%LocalAppData%\\Electronic Arts\\EA Desktop\\Cache",
+   "%LocalAppData%\\Electronic Arts\\EA Desktop\\Logs"
+  ],
+  "what": "EA app launcher cache and logs.",
+  "why": "Installed games are not touched.",
+  "after": "The launcher re-downloads artwork.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "ubisoft-cache",
+  "name": "Ubisoft Connect cache & logs",
+  "category": "Apps",
+  "tier": 1,
+  "paths": [
+   "%LocalAppData%\\Ubisoft Game Launcher\\cache",
+   "%LocalAppData%\\Ubisoft Game Launcher\\logs"
+  ],
+  "what": "Ubisoft Connect launcher cache and logs.",
+  "why": "Installed games and saves are not touched.",
+  "after": "The launcher re-downloads artwork.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "updater-leftovers",
+  "name": "App updater leftovers",
+  "category": "Apps",
+  "tier": 2,
+  "paths": [
+   "%LocalAppData%\\*-updater",
+   "%LocalAppData%\\*updater\\pending",
+   "%LocalAppData%\\SquirrelTemp"
+  ],
+  "what": "Update installers that apps downloaded and forgot to remove (Electron apps especially).",
+  "why": "The installed app stays; only the staged installer goes.",
+  "after": "The app downloads its next update when needed.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "old-app-versions",
+  "name": "Staged old app copies (.ready-*)",
+  "category": "Apps",
+  "tier": 2,
+  "paths": [
+   "%LocalAppData%\\Programs\\.*.ready-*"
+  ],
+  "what": "Previous copies of per-user installed apps kept after an update.",
+  "why": "Verify the current version still launches first, and close the app.",
+  "after": "Nothing if the current version is intact.",
+  "action": "folder",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Medium"
+ },
+ {
+  "id": "google-updater-cache",
+  "name": "Google Updater cache",
+  "category": "Apps",
+  "tier": 1,
+  "paths": [
+   "%ProgramFiles(x86)%\\Google\\GoogleUpdater\\crx_cache"
+  ],
+  "what": "Downloaded Chrome component packages.",
+  "why": "Chrome re-downloads components when needed.",
+  "after": "Nothing noticeable.",
+  "action": "contents",
+  "requiresAdmin": true,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "browser-update-downloads",
+  "name": "Browser updater downloads (Chrome / Edge)",
+  "category": "Apps",
+  "tier": 2,
+  "paths": [
+   "%LocalAppData%\\Google\\Update\\Download",
+   "%LocalAppData%\\Google\\Update\\Install",
+   "%LocalAppData%\\Microsoft\\EdgeUpdate\\Download",
+   "%LocalAppData%\\Microsoft\\EdgeUpdate\\Install"
+  ],
+  "what": "Browser installer packages left behind by Google Update and Edge Update.",
+  "why": "Already-installed browsers stay; the updater re-downloads if it needs a package again.",
+  "after": "Next update downloads fresh.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "steam-cache",
+  "name": "Steam cache & logs",
+  "category": "Gaming",
+  "tier": 1,
+  "paths": [
+   "%LocalAppData%\\Steam\\htmlcache",
+   "%ProgramFiles(x86)%\\Steam\\appcache",
+   "%ProgramFiles(x86)%\\Steam\\logs",
+   "%ProgramFiles(x86)%\\Steam\\dumps"
+  ],
+  "what": "Steam store browser cache, logs and crash dumps.",
+  "why": "Games and saves are untouched.",
+  "after": "Store pages reload fresh.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "steam-shader",
+  "name": "Steam shader cache",
+  "category": "Gaming",
+  "tier": 2,
+  "paths": [
+   "%ProgramFiles(x86)%\\Steam\\steamapps\\shadercache"
+  ],
+  "what": "Precompiled shaders per game; can be many GB.",
+  "why": "Games recompile shaders; first launches stutter.",
+  "after": "Rebuilds per game as you play.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "steam-downloading",
+  "name": "Steam interrupted/pending downloads",
+  "category": "Gaming",
+  "tier": 3,
+  "paths": [
+   "%ProgramFiles(x86)%\\Steam\\steamapps\\downloading",
+   "%ProgramFiles(x86)%\\Steam\\steamapps\\temp"
+  ],
+  "what": "Parts of games Steam downloaded but hasn't finished installing.",
+  "why": "Deleting cancels those downloads — Steam has to download them again. Check Steam's Downloads page first.",
+  "after": "Steam re-downloads the missing parts.",
+  "action": "folder",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Medium"
+ },
+ {
+  "id": "epic-cache",
+  "name": "Epic Games Launcher cache",
+  "category": "Gaming",
+  "tier": 1,
+  "paths": [
+   "%LocalAppData%\\EpicGamesLauncher\\Saved\\webcache*",
+   "%LocalAppData%\\Epic Games\\Epic Online Services\\Cache"
+  ],
+  "what": "Epic launcher web cache.",
+  "why": "Library and saves are untouched.",
+  "after": "The launcher reloads artwork.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "battlenet-cache",
+  "name": "Battle.net cache",
+  "category": "Gaming",
+  "tier": 1,
+  "paths": [
+   "%ProgramData%\\Battle.net\\Cache",
+   "%LocalAppData%\\Battle.net\\Cache"
+  ],
+  "what": "Battle.net launcher cache.",
+  "why": "Games are untouched.",
+  "after": "Artwork re-downloads.",
+  "action": "contents",
+  "requiresAdmin": true,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "riot-logs",
+  "name": "Riot Client logs & cache",
+  "category": "Gaming",
+  "tier": 1,
+  "paths": [
+   "%LocalAppData%\\Riot Games\\Riot Client\\Logs",
+   "%ProgramData%\\Riot Games\\Metadata"
+  ],
+  "what": "Riot launcher logs and metadata.",
+  "why": "VALORANT / League installs are untouched — verify the install drive before assuming size.",
+  "after": "Logs regenerate.",
+  "action": "contents",
+  "requiresAdmin": true,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "nvidia-cache",
+  "name": "NVIDIA shader caches",
+  "category": "Graphics",
+  "tier": 1,
+  "paths": [
+   "%LocalAppData%\\NVIDIA\\DXCache",
+   "%LocalAppData%\\NVIDIA\\GLCache",
+   "%ProgramData%\\NVIDIA Corporation\\NV_Cache"
+  ],
+  "what": "Compiled shaders for NVIDIA GPUs.",
+  "why": "Regenerable; also fixes some stutter or corruption.",
+  "after": "Games recompile shaders once.",
+  "action": "contents",
+  "requiresAdmin": true,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "amd-cache",
+  "name": "AMD shader caches",
+  "category": "Graphics",
+  "tier": 1,
+  "paths": [
+   "%LocalAppData%\\AMD\\DxCache",
+   "%LocalAppData%\\AMD\\GLCache",
+   "%LocalAppData%\\AMD\\VkCache"
+  ],
+  "what": "Compiled shaders for AMD GPUs.",
+  "why": "Regenerable.",
+  "after": "Games recompile shaders once.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "intel-cache",
+  "name": "Intel shader cache",
+  "category": "Graphics",
+  "tier": 1,
+  "paths": [
+   "%LocalAppData%\\Intel\\ShaderCache",
+   "%LocalAppData%\\D3DSCache"
+  ],
+  "what": "Compiled shaders for Intel GPUs.",
+  "why": "Regenerable.",
+  "after": "Games recompile shaders once.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "directx-shader",
+  "name": "DirectX shader cache",
+  "category": "Graphics",
+  "tier": 1,
+  "paths": [
+   "%LocalAppData%\\D3DSCache"
+  ],
+  "what": "Compiled GPU shaders for games and apps.",
+  "why": "Regenerable cache.",
+  "after": "Games recompile shaders; brief stutter on first run.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "minecraft-cache",
+  "name": "Minecraft Launcher cache & logs",
+  "category": "Gaming",
+  "tier": 1,
+  "paths": [
+   "%AppData%\\.minecraft\\logs",
+   "%AppData%\\.minecraft\\crash-reports",
+   "%AppData%\\.minecraft\\webcache"
+  ],
+  "what": "Logs, crash reports and the launcher's web cache from the official Minecraft Launcher.",
+  "why": "Worlds, mods, resource packs and versions are kept.",
+  "after": "New logs are written each launch.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "prism-cache",
+  "name": "Prism / MultiMC launcher cache",
+  "category": "Gaming",
+  "tier": 1,
+  "paths": [
+   "%AppData%\\PrismLauncher\\metacache",
+   "%AppData%\\PrismLauncher\\cache",
+   "%AppData%\\MultiMC\\metacache",
+   "%AppData%\\MultiMC\\cache"
+  ],
+  "what": "Downloaded version metadata and thumbnails for Prism Launcher / MultiMC.",
+  "why": "Instances, worlds and saves are kept.",
+  "after": "The launcher re-downloads metadata.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "minecraft-instances",
+  "name": "Minecraft instances (Prism / MultiMC)",
+  "category": "Gaming",
+  "tier": 3,
+  "paths": [
+   "%AppData%\\PrismLauncher\\instances",
+   "%AppData%\\MultiMC\\instances"
+  ],
+  "what": "Whole game instances; near-duplicates often hide 1–2 GB each.",
+  "why": "Review per instance in Tools › Minecraft instances — worlds and saves inside are deleted with it. Keep the one you play.",
+  "after": "Deleted instance saves are gone.",
+  "action": "explain",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "High"
+ },
+ {
+  "id": "game-shader-generic",
+  "name": "Per-game shader pipeline caches",
+  "category": "Gaming",
+  "tier": 2,
+  "paths": [
+   "%UserProfile%\\Saved Games\\*\\shaders\\cache",
+   "%LocalAppData%\\*\\Saved\\ShaderCache"
+  ],
+  "what": "Shader caches that games keep in their save folders.",
+  "why": "Regenerable.",
+  "after": "Longer first load while shaders compile.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "roblox-logs",
+  "name": "Roblox logs",
+  "category": "Gaming",
+  "tier": 1,
+  "paths": [
+   "%LocalAppData%\\Roblox\\logs"
+  ],
+  "what": "Roblox player/studio log files.",
+  "why": "History only; Roblox is unaffected.",
+  "after": "New logs are written each session.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "medal-old",
+  "name": "Medal old recorder versions",
+  "category": "Gaming",
+  "tier": 2,
+  "paths": [
+   "%LocalAppData%\\Medal\\recorder-*"
+  ],
+  "what": "Previous Medal recorder builds.",
+  "why": "Keep the current one; clips are stored elsewhere.",
+  "after": "Nothing.",
+  "action": "folder",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Medium"
+ },
+ {
+  "id": "npm-cache",
+  "name": "npm cache",
+  "category": "Developer",
+  "tier": 1,
+  "paths": [
+   "%LocalAppData%\\npm-cache"
+  ],
+  "what": "Downloaded npm packages (_cacache / _npx).",
+  "why": "Packages re-download on the next install.",
+  "after": "Next installs are slower and need network.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "pnpm-store",
+  "name": "pnpm store (prune)",
+  "category": "Developer",
+  "tier": 2,
+  "paths": [],
+  "what": "pnpm's global package store.",
+  "why": "Use pnpm store prune so projects that link into the store keep working.",
+  "after": "Unreferenced packages re-download.",
+  "action": "command",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "pnpm store prune",
+  "risk": "Low"
+ },
+ {
+  "id": "yarn-cache",
+  "name": "Yarn cache",
+  "category": "Developer",
+  "tier": 1,
+  "paths": [
+   "%LocalAppData%\\Yarn\\Cache",
+   "%UserProfile%\\.yarn\\cache"
+  ],
+  "what": "Yarn package cache.",
+  "why": "Re-downloads on install.",
+  "after": "Slower next install.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "bun-cache",
+  "name": "Bun cache",
+  "category": "Developer",
+  "tier": 1,
+  "paths": [
+   "%UserProfile%\\.bun\\install\\cache"
+  ],
+  "what": "Bun install cache.",
+  "why": "Re-downloads on install.",
+  "after": "Slower next install.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "pip-cache",
+  "name": "pip cache",
+  "category": "Developer",
+  "tier": 1,
+  "paths": [
+   "%LocalAppData%\\pip\\cache"
+  ],
+  "what": "Downloaded Python wheels.",
+  "why": "Re-downloads on install.",
+  "after": "Slower next install.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "poetry-cache",
+  "name": "Poetry cache",
+  "category": "Developer",
+  "tier": 1,
+  "paths": [
+   "%LocalAppData%\\pypoetry\\Cache"
+  ],
+  "what": "Poetry package cache (not its virtualenvs).",
+  "why": "Re-downloads on install.",
+  "after": "Slower next install.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "uv-cache",
+  "name": "uv cache (prune)",
+  "category": "Developer",
+  "tier": 2,
+  "paths": [],
+  "what": "uv's Python package cache.",
+  "why": "uv cache prune keeps recently used entries.",
+  "after": "Pruned packages re-download.",
+  "action": "command",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "uv cache prune",
+  "risk": "Low"
+ },
+ {
+  "id": "conda-pkgs",
+  "name": "Conda package cache",
+  "category": "Developer",
+  "tier": 2,
+  "paths": [
+   "%UserProfile%\\miniconda3\\pkgs",
+   "%UserProfile%\\anaconda3\\pkgs",
+   "%UserProfile%\\miniforge3\\pkgs",
+   "%LocalAppData%\\conda\\conda\\pkgs"
+  ],
+  "what": "Extracted Conda packages kept after environments were created.",
+  "why": "Environments already created keep working; new environments re-download what they need. 'conda clean -a' does the same.",
+  "after": "Next environment creation downloads packages again.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "huggingface-cache",
+  "name": "Hugging Face / PyTorch model cache",
+  "category": "Developer",
+  "tier": 2,
+  "paths": [
+   "%UserProfile%\\.cache\\huggingface",
+   "%UserProfile%\\.cache\\torch",
+   "%UserProfile%\\.cache\\whisper"
+  ],
+  "what": "Machine-learning models downloaded by Python libraries; easily tens of GB.",
+  "why": "Models re-download the next time a script asks for them.",
+  "after": "Next use downloads the model again.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "ollama-models",
+  "name": "Ollama downloaded models",
+  "category": "Developer",
+  "tier": 3,
+  "paths": [
+   "%UserProfile%\\.ollama\\models"
+  ],
+  "what": "Large language models you pulled with Ollama (several GB each).",
+  "why": "Deleting removes the model — you'd need 'ollama pull' again. Keep the ones you use.",
+  "after": "Models must be pulled again before use.",
+  "action": "folder",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Medium"
+ },
+ {
+  "id": "gradle-cache",
+  "name": "Gradle caches & daemon logs",
+  "category": "Developer",
+  "tier": 2,
+  "paths": [
+   "%UserProfile%\\.gradle\\caches",
+   "%UserProfile%\\.gradle\\daemon"
+  ],
+  "what": "Gradle dependency and build caches; often several GB.",
+  "why": "Re-downloads and rebuilds; keep .gradle config if you customized it.",
+  "after": "The next Android/JVM build is slow.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Medium"
+ },
+ {
+  "id": "maven-repo",
+  "name": "Maven local repository",
+  "category": "Developer",
+  "tier": 3,
+  "paths": [
+   "%UserProfile%\\.m2\\repository"
+  ],
+  "what": "Every Maven dependency ever downloaded.",
+  "why": "Re-downloads; offline builds break until then.",
+  "after": "The next build needs network.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Medium"
+ },
+ {
+  "id": "nuget-cache",
+  "name": "NuGet global packages",
+  "category": "Developer",
+  "tier": 2,
+  "paths": [
+   "%UserProfile%\\.nuget\\packages"
+  ],
+  "what": "Downloaded .NET packages.",
+  "why": "Restores re-download them.",
+  "after": "The next restore needs network.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "nuget-http-cache",
+  "name": "NuGet HTTP cache",
+  "category": "Developer",
+  "tier": 1,
+  "paths": [
+   "%LocalAppData%\\NuGet\\v3-cache",
+   "%LocalAppData%\\NuGet\\plugins-cache",
+   "%LocalAppData%\\NuGetScratch"
+  ],
+  "what": "NuGet's HTTP response cache and scratch files.",
+  "why": "Pure cache; packages themselves are in the global packages folder.",
+  "after": "NuGet re-fetches metadata.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "cargo-registry",
+  "name": "Cargo registry cache",
+  "category": "Developer",
+  "tier": 2,
+  "paths": [
+   "%UserProfile%\\.cargo\\registry\\cache",
+   "%UserProfile%\\.cargo\\registry\\src"
+  ],
+  "what": "Downloaded Rust crates.",
+  "why": "Re-downloads on build.",
+  "after": "The next build needs network.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "rustup-old",
+  "name": "Rust toolchains",
+  "category": "Developer",
+  "tier": 3,
+  "paths": [],
+  "what": "Installed rustc versions; each can be 1–2 GB.",
+  "why": "Remove toolchains you no longer target; keep the default. Use 'rustup toolchain uninstall <name>'.",
+  "after": "A removed toolchain must be reinstalled to use.",
+  "action": "command",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "rustup toolchain list",
+  "risk": "Medium"
+ },
+ {
+  "id": "go-build-cache",
+  "name": "Go build cache",
+  "category": "Developer",
+  "tier": 1,
+  "paths": [
+   "%LocalAppData%\\go-build"
+  ],
+  "what": "Go compiler cache.",
+  "why": "Rebuilds as needed.",
+  "after": "The next build is slower.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "go-mod-cache",
+  "name": "Go module cache",
+  "category": "Developer",
+  "tier": 2,
+  "paths": [
+   "%UserProfile%\\go\\pkg\\mod"
+  ],
+  "what": "Downloaded Go modules.",
+  "why": "Re-downloads on build.",
+  "after": "The next build needs network.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "vscode-cache",
+  "name": "VS Code cache & logs",
+  "category": "Developer",
+  "tier": 1,
+  "paths": [
+   "%AppData%\\Code\\Cache",
+   "%AppData%\\Code\\Code Cache",
+   "%AppData%\\Code\\GPUCache",
+   "%AppData%\\Code\\logs",
+   "%AppData%\\Code\\Crashpad"
+  ],
+  "what": "VS Code caches and logs.",
+  "why": "Settings and extensions are untouched.",
+  "after": "First launch is slightly slower.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "vscode-cached-data",
+  "name": "VS Code cached extension data",
+  "category": "Developer",
+  "tier": 2,
+  "paths": [
+   "%AppData%\\Code\\CachedData",
+   "%AppData%\\Code\\CachedExtensionVSIXs"
+  ],
+  "what": "Compiled snapshots of old VS Code extension versions kept after updates.",
+  "why": "Extensions recompile their cached code on the next start.",
+  "after": "The next launch is a little slower.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Medium"
+ },
+ {
+  "id": "cursor-cache",
+  "name": "Cursor editor cache & logs",
+  "category": "Developer",
+  "tier": 1,
+  "paths": [
+   "%AppData%\\Cursor\\Cache",
+   "%AppData%\\Cursor\\Code Cache",
+   "%AppData%\\Cursor\\GPUCache",
+   "%AppData%\\Cursor\\CachedData",
+   "%AppData%\\Cursor\\CachedExtensionVSIXs",
+   "%AppData%\\Cursor\\logs",
+   "%AppData%\\Cursor\\Crashpad"
+  ],
+  "what": "Cursor (VS Code fork) caches, cached extension snapshots and logs.",
+  "why": "Settings, chats and extensions are stored elsewhere.",
+  "after": "First launch is slightly slower.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "jetbrains-cache",
+  "name": "JetBrains IDE caches",
+  "category": "Developer",
+  "tier": 2,
+  "paths": [
+   "%LocalAppData%\\JetBrains\\*\\caches",
+   "%LocalAppData%\\JetBrains\\*\\log",
+   "%LocalAppData%\\JetBrains\\*\\index"
+  ],
+  "what": "IntelliJ / PyCharm / WebStorm and friends caches, logs and indexes per version.",
+  "why": "Indexes rebuild; settings and projects are kept.",
+  "after": "The first open re-indexes (can take a while).",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "android-sdk",
+  "name": "Android emulator images & virtual devices",
+  "category": "Developer",
+  "tier": 3,
+  "paths": [
+   "%LocalAppData%\\Android\\Sdk\\system-images",
+   "%UserProfile%\\.android\\avd"
+  ],
+  "what": "Emulator system images and virtual devices; each image is gigabytes.",
+  "why": "Delete images/AVDs you no longer test on via Android Studio's SDK Manager / Device Manager.",
+  "after": "The emulator has to be recreated or re-downloaded.",
+  "action": "explain",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Medium"
+ },
+ {
+  "id": "playwright-browsers",
+  "name": "Playwright / Puppeteer browsers",
+  "category": "Developer",
+  "tier": 2,
+  "paths": [
+   "%LocalAppData%\\ms-playwright",
+   "%UserProfile%\\.cache\\puppeteer"
+  ],
+  "what": "Downloaded Chromium / Firefox / WebKit builds per version.",
+  "why": "Old version folders are pure waste; the current one re-downloads with 'playwright install'.",
+  "after": "Tests need a re-download first.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "docker-prune",
+  "name": "Docker images, containers & build cache",
+  "category": "Developer",
+  "tier": 3,
+  "paths": [],
+  "what": "Dangling images, stopped containers, build cache and unused volumes — use Tools › Docker to review sizes first.",
+  "why": "Volumes can hold real data. Review 'docker system df' before pruning.",
+  "after": "Removed images must be pulled or rebuilt.",
+  "action": "command",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "docker system df",
+  "risk": "High"
+ },
+ {
+  "id": "docker-logs",
+  "name": "Docker Desktop logs",
+  "category": "Developer",
+  "tier": 1,
+  "paths": [
+   "%LocalAppData%\\Docker\\log",
+   "%AppData%\\Docker\\logs"
+  ],
+  "what": "Docker Desktop engine and VM log files.",
+  "why": "History only; containers and images are untouched.",
+  "after": "New logs are written as Docker runs.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "wsl-data",
+  "name": "WSL Linux disks (ext4.vhdx)",
+  "category": "Developer",
+  "tier": 3,
+  "paths": [
+   "%LocalAppData%\\wsl",
+   "%LocalAppData%\\Packages\\*\\LocalState\\ext4.vhdx"
+  ],
+  "what": "Linux filesystems stored as vhdx files; they grow but rarely shrink on their own.",
+  "why": "Unregistering deletes the whole distro. Compacting the vhdx in Tools › WSL reclaims free space safely.",
+  "after": "The distro is gone if unregistered.",
+  "action": "explain",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "High"
+ },
+ {
+  "id": "unity-cache",
+  "name": "Unity package cache",
+  "category": "Developer",
+  "tier": 2,
+  "paths": [
+   "%LocalAppData%\\Unity\\cache",
+   "%AppData%\\Unity\\cache"
+  ],
+  "what": "Unity package/asset cache.",
+  "why": "Re-downloads packages.",
+  "after": "The next project open is slower.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "unity-asset-store",
+  "name": "Unity Asset Store downloads",
+  "category": "Developer",
+  "tier": 3,
+  "paths": [
+   "%AppData%\\Unity\\Asset Store-5.x",
+   "%AppData%\\Unity\\Asset Store-4.x"
+  ],
+  "what": "Asset Store packages you downloaded; projects that use them reference these files.",
+  "why": "Only delete assets you no longer use in any project — projects using them lose the package.",
+  "after": "Assets must be re-downloaded from the Asset Store.",
+  "action": "folder",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "High"
+ },
+ {
+  "id": "unreal-ddc",
+  "name": "Unreal Derived Data Cache",
+  "category": "Developer",
+  "tier": 2,
+  "paths": [
+   "%LocalAppData%\\UnrealEngine\\Common\\DerivedDataCache"
+  ],
+  "what": "Cooked asset cache; can be tens of GB.",
+  "why": "Regenerates per project.",
+  "after": "Long shader/asset rebuild on the next open.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "adobe-cache",
+  "name": "Adobe media cache",
+  "category": "Creative",
+  "tier": 2,
+  "paths": [
+   "%AppData%\\Adobe\\Common\\Media Cache Files",
+   "%AppData%\\Adobe\\Common\\Media Cache"
+  ],
+  "what": "Premiere / After Effects preview and audio cache; often 10+ GB.",
+  "why": "Regenerates; project files are untouched.",
+  "after": "Timelines re-render previews.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "davinci-cache",
+  "name": "DaVinci Resolve cache",
+  "category": "Creative",
+  "tier": 2,
+  "paths": [
+   "%LocalAppData%\\Blackmagic Design\\DaVinci Resolve\\CacheClip",
+   "%AppData%\\Blackmagic Design\\DaVinci Resolve\\logs"
+  ],
+  "what": "Resolve render cache and logs.",
+  "why": "Regenerates.",
+  "after": "Timelines re-render.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "blender-cache",
+  "name": "Blender cache",
+  "category": "Creative",
+  "tier": 1,
+  "paths": [
+   "%LocalAppData%\\Blender Foundation\\Blender\\*\\cache"
+  ],
+  "what": "Blender temporary and cache data.",
+  "why": "Regenerates.",
+  "after": "Nothing important.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "obs-logs",
+  "name": "OBS logs & crash reports",
+  "category": "Creative",
+  "tier": 1,
+  "paths": [
+   "%AppData%\\obs-studio\\logs",
+   "%AppData%\\obs-studio\\crashes"
+  ],
+  "what": "OBS session logs and crash reports.",
+  "why": "History only.",
+  "after": "New logs are written each session.",
+  "action": "contents",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "downloads-installers",
+  "name": "Old installers in Downloads",
+  "category": "Your files",
+  "tier": 2,
+  "paths": [
+   "%UserProfile%\\Downloads\\*.exe",
+   "%UserProfile%\\Downloads\\*.msi",
+   "%UserProfile%\\Downloads\\*.iso",
+   "%UserProfile%\\Downloads\\*.zip"
+  ],
+  "what": "Setup files and ISO/ZIP archives in Downloads older than 30 days.",
+  "why": "Review each one — this is your data, not cache.",
+  "after": "Re-download if you need one again.",
+  "action": "folder",
+  "requiresAdmin": false,
+  "minAgeDays": 30,
+  "command": "",
+  "risk": "Medium"
+ },
+ {
+  "id": "other-profiles",
+  "name": "Other users' caches",
+  "category": "Windows",
+  "tier": 3,
+  "paths": [
+   "%SystemDrive%\\Users\\*\\AppData\\Local\\Google\\Chrome\\User Data\\*\\Cache",
+   "%SystemDrive%\\Users\\*\\AppData\\Local\\Microsoft\\Edge\\User Data\\component_crx_cache",
+   "%SystemDrive%\\Users\\*\\AppData\\Local\\Temp"
+  ],
+  "what": "Browser and temp caches in other Windows accounts (family PCs).",
+  "why": "Ask whose account it is first; caches only, never documents.",
+  "after": "Their browsers rebuild caches.",
+  "action": "contents",
+  "requiresAdmin": true,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Medium"
+ },
+ {
+  "id": "pagefile",
+  "name": "Pagefile (virtual memory)",
+  "category": "Explain only",
+  "tier": 4,
+  "paths": [
+   "%SystemDrive%\\pagefile.sys"
+  ],
+  "what": "Overflow memory Windows uses when RAM fills up; often 8–16 GB.",
+  "why": "NOT junk. Shrinking can crash apps and games under memory pressure. Only resize it via System › Advanced › Performance with a reason.",
+  "after": "—",
+  "action": "explain",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "High"
+ },
+ {
+  "id": "swapfile",
+  "name": "Swapfile (modern app memory)",
+  "category": "Explain only",
+  "tier": 4,
+  "paths": [
+   "%SystemDrive%\\swapfile.sys"
+  ],
+  "what": "Small swap file Windows uses for Store/UWP apps.",
+  "why": "NOT junk — Windows manages it automatically and it is normally only a few MB.",
+  "after": "—",
+  "action": "explain",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "hiberfil",
+  "name": "Hibernation file (hiberfil.sys)",
+  "category": "Explain only",
+  "tier": 4,
+  "paths": [],
+  "what": "RAM image for hibernate and Fast Startup; roughly 40% of your RAM size.",
+  "why": "Deleting it by hand is impossible while in use. 'powercfg /hibernate off' turns off hibernate AND Fast Startup.",
+  "after": "—",
+  "action": "command",
+  "requiresAdmin": true,
+  "minAgeDays": 0,
+  "command": "powercfg /hibernate off",
+  "risk": "Medium"
+ },
+ {
+  "id": "winsxs",
+  "name": "WinSxS component store",
+  "category": "Explain only",
+  "tier": 4,
+  "paths": [
+   "%SystemRoot%\\WinSxS"
+  ],
+  "what": "Every Windows component version; looks huge because most 'files' are hardlinks.",
+  "why": "Never delete by hand — it breaks servicing and repair. Use the DISM cleanup rule instead.",
+  "after": "—",
+  "action": "explain",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "High"
+ },
+ {
+  "id": "installer-cache",
+  "name": "Windows Installer cache",
+  "category": "Explain only",
+  "tier": 4,
+  "paths": [
+   "%SystemRoot%\\Installer"
+  ],
+  "what": "Cached MSI/MSP packages used for repair, update and uninstall.",
+  "why": "Deleting breaks uninstallers. Tools › Installer orphans can find MSI files no installed product references and move them to a backup folder.",
+  "after": "—",
+  "action": "explain",
+  "requiresAdmin": true,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "High"
+ },
+ {
+  "id": "driverstore-repository",
+  "name": "Driver store (FileRepository)",
+  "category": "Explain only",
+  "tier": 4,
+  "paths": [
+   "%SystemRoot%\\System32\\DriverStore\\FileRepository"
+  ],
+  "what": "Every installed driver package Windows keeps for each device.",
+  "why": "Never delete by hand. Use 'pnputil /enum-drivers' and remove only old versions you don't need.",
+  "after": "—",
+  "action": "explain",
+  "requiresAdmin": true,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "High"
+ },
+ {
+  "id": "package-cache",
+  "name": "ProgramData Package Cache",
+  "category": "Explain only",
+  "tier": 4,
+  "paths": [
+   "%ProgramData%\\Package Cache"
+  ],
+  "what": "Installer cache for repair and uninstall of many apps (Visual Studio, runtimes, …).",
+  "why": "Deleting can break repair/uninstall; only remove for apps you have already uninstalled.",
+  "after": "—",
+  "action": "explain",
+  "requiresAdmin": true,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "mft",
+  "name": "NTFS metadata ($MFT etc.)",
+  "category": "Explain only",
+  "tier": 4,
+  "paths": [
+   "%SystemDrive%\\$MFT"
+  ],
+  "what": "The filesystem's own index.",
+  "why": "Part of NTFS; not deletable and shrinks only by reformatting.",
+  "after": "—",
+  "action": "explain",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "cloud-placeholders",
+  "name": "Cloud-only placeholder files",
+  "category": "Cloud",
+  "tier": 4,
+  "paths": [],
+  "what": "OneDrive/Drive files that look huge but take almost no local space.",
+  "why": "Deleting frees almost nothing and may delete the cloud copy too.",
+  "after": "—",
+  "action": "explain",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Low"
+ },
+ {
+  "id": "registry-cleaner",
+  "name": "Registry 'cleaners'",
+  "category": "Explain only",
+  "tier": 4,
+  "paths": [],
+  "what": "Registry entries are kilobytes; cleaning them frees no meaningful space.",
+  "why": "Excluded on purpose: high breakage risk, zero space benefit.",
+  "after": "—",
+  "action": "explain",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "High"
+ },
+ {
+  "id": "restore-points",
+  "name": "System Restore points",
+  "category": "Explain only",
+  "tier": 4,
+  "paths": [],
+  "what": "Snapshots for rolling Windows back; can quietly take 10+ GB.",
+  "why": "Deleting them removes your safety net. Better: cap the size or keep the latest — see Tools › Restore point.",
+  "after": "—",
+  "action": "command",
+  "requiresAdmin": true,
+  "minAgeDays": 0,
+  "command": "vssadmin list shadowstorage",
+  "risk": "High"
+ },
+ {
+  "id": "large-files",
+  "name": "Large files finder",
+  "category": "Your files",
+  "tier": 4,
+  "paths": [],
+  "what": "Every file over a size you pick, anywhere on the drive.",
+  "why": "Open the Large files page — you review each file yourself; nothing is auto-selected.",
+  "after": "—",
+  "action": "explain",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Medium"
+ },
+ {
+  "id": "duplicates",
+  "name": "Duplicate files (hash-verified)",
+  "category": "Your files",
+  "tier": 4,
+  "paths": [],
+  "what": "Byte-identical copies found by content hash, not just by name.",
+  "why": "Open the Duplicates page — keep one copy of each group; nothing is auto-deleted.",
+  "after": "—",
+  "action": "explain",
+  "requiresAdmin": false,
+  "minAgeDays": 0,
+  "command": "",
+  "risk": "Medium"
+ }
+]

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>ClearDrive.Core</RootNamespace>
+    <AssemblyName>ClearDrive.Core</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="catalog.json" />
+    <!-- The plain console test harness checks internal helpers (CSV parser, etc.) directly. -->
+    <InternalsVisibleTo Include="ClearDrive.CoreTests" />
+  </ItemGroup>
+</Project>
