@@ -16,8 +16,8 @@ verify the result.** If a change weakens any of those four, don't make it.
 
 The v0.1 shell was scrapped and the app was rebuilt from scratch (same catalog
 and engine guarantees, new UI and new features). The tree on disk is the truth;
-the public repo is https://github.com/Sid954/ClearDrive (branch `main`, release
-`v1.0.0`).
+the public repo is https://github.com/Sid954/ClearDrive (branch `main`, current
+release `v1.0.1`; `v1.0.0` is still online as the previous release).
 
 ## Stack
 
@@ -341,6 +341,9 @@ the public repo is https://github.com/Sid954/ClearDrive (branch `main`, release
   Surface2, Surface3, Border, BorderStrong, InputBg, RowHover, RowSelected, Scrim,
   Text, TextMuted, TextFaint, Accent…, Success/Warn/Danger(+Soft), Track,
   RingTrack, Tier1–4(+Soft), ShadowColor.
+- `Ui.cs` — small UI helpers: `Res(key)` (`FindResource` brush), `TierBrush` /
+  `TierSoftBrush`, `TierName` (Safe/Deep/Extreme/Explain-only), `TierChip(tier,
+  compact)` (coloured tier chip using the `Chip` style), `CategoryBrush`.
 - Controls: `RingGauge` (custom-drawn ring), `Treemap` (squarified layout, custom
   drawn).
 - `GlobalUsings.cs` — explicit usings; `Ellipse` alias and `Path = System.IO.Path`
@@ -438,7 +441,7 @@ optionally elevated), `settings` (open the supported Windows UI), `explain`.
     -p:PublishSingleFile=true -o dist-lite --source https://api.nuget.org/v3/index.json
   ```
 - Package release downloads (installer + portable zip + checksums into `release/`):
-  `powershell -ExecutionPolicy Bypass -File packaging\package.ps1 -Version 1.0.0`
+  `powershell -ExecutionPolicy Bypass -File packaging\package.ps1 -Version 1.0.1`
   (`-SkipPublish` reuses `dist/ClearDrive.exe`; `-Lite` zips/ships the
   framework-dependent exe). Needs Inno Setup 6 — on this box already installed
   per-user at `%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe` (the script also
@@ -469,7 +472,7 @@ optionally elevated), `settings` (open the supported Windows UI), `explain`.
   installer identity — don't change it.
 - Installer smoke test without disturbing the desktop (verified 2026-12-25, no
   UAC, snapshot & restore HKCU Run + HKCU\Environment Path in `finally`):
-  `ClearDrive-Setup-1.0.0.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR="<temp>"
+  `ClearDrive-Setup-1.0.1.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR="<temp>"
   /TASKS="desktopicon,addtopath,autostart"` → check marker, Run value, both lnks,
   PATH, HKCU Uninstall `{B6F4B0E2-…}_is1` → run `<dir>\unins000.exe /VERYSILENT
   /SUPPRESSMSGBOXES /NORESTART` and poll until the folder is gone → everything

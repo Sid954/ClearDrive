@@ -45,15 +45,19 @@ rewritten with the same catalog guarantees plus new UI and features.
 - 138 rules in `gen_catalog.py` → `catalog.json`: 53 Safe, 54 Deep, 18 Extreme,
   13 Explain-only.
 - Deliverables built and smoke-tested:
-  - `dist/ClearDrive.exe` — self-contained single file, 63.1 MB (66,119,039 bytes).
-  - `dist-lite/ClearDrive.exe` — 727 KB (744,496 bytes), needs the .NET 8 Desktop Runtime.
-  - `release/ClearDrive-Setup-1.0.0.exe` — Windows installer (Inno Setup 6, per-user,
-    no UAC), 61,230,004 bytes.
-  - `release/ClearDrive-Portable-1.0.0.zip` — portable zip (`ClearDrive-Portable-1.0.0\`
-    with `ClearDrive.exe` + `README.txt`), 60,546,485 bytes.
-  - `release/SHA256SUMS.txt` — SHA-256 of both downloads.
-  - All four published exes ran `--clean --tier 1 --dry-run --yes` headless and exited 0
-    in earlier iterations; the 1.0.0 packaging was verified as described below.
+  - `dist/ClearDrive.exe` — self-contained single file, 63.1 MB (66,135,699 bytes,
+    current 1.0.1 build).
+  - `dist-lite/ClearDrive.exe` — 727 KB (744,496 bytes), needs the .NET 8 Desktop
+    Runtime; the file on disk was last built on 2026-12-25 for 1.0.0 — republish
+    it before shipping a lite 1.0.1 build.
+  - `release/ClearDrive-Setup-1.0.1.exe` — Windows installer (Inno Setup 6, per-user,
+    no UAC), 61,246,227 bytes.
+  - `release/ClearDrive-Portable-1.0.1.zip` — portable zip (`ClearDrive-Portable-1.0.1\`
+    with `ClearDrive.exe` + `README.txt`), 60,561,681 bytes.
+  - `release/SHA256SUMS.txt` — SHA-256 of both downloads (1.0.1 hashes in the
+    v1.0.1 section below; the 1.0.0 assets remain on the GitHub release).
+  - All published exes ran `--clean --tier 1 --dry-run --yes` headless and exited 0
+    in earlier iterations; the 1.0.1 packaging was verified as described below.
 - UI: custom-chrome window (`WindowStyle=None` + WindowChrome) with sidebar nav
   and title bar; dark theme + light theme toggle; pages Overview, Clean up,
   Space map (treemap), Large files, Duplicates, Tools, Activity, Settings;
