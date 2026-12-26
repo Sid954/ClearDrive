@@ -271,6 +271,35 @@ rewritten with the same catalog guarantees plus new UI and features.
       update check is the only network use.
     - Tests: 178 passed, 0 failed (rewritten Updates helpers section: tag from
       redirect, deterministic URLs, Atom feed notes, checksums).
+    - Release v1.0.1 published from commit `34cc48b` (tag `v1.0.1`, release
+      `v1.0.1` = latest): `ClearDrive-Setup-1.0.1.exe` 61,246,227 bytes sha256
+      `1ad5d8f0212c2bcca77e01d950272dff95f05f79adf25ce69c873936e068fb18`;
+      `ClearDrive-Portable-1.0.1.zip` 60,561,681 bytes sha256
+      `604010b27deec63f8bfc448b40ce3ccbd82615491b0b9c98b85fad1e03bdac46`;
+      `SHA256SUMS.txt` 191 bytes. Release notes cover auto-update, explain rows,
+      checksum block, unsigned-build SmartScreen note.
+    - Verified 2026-12-26 (hidden, no focus stealing): full build 0 warnings /
+      0 errors, tests 178/0; `--check-update` → "ClearDrive 1.0.1 is up to date."
+      exit 0; `--check-update 1.0.0` → "Update available: ClearDrive 1.0.1" with
+      deterministic v1.0.1 asset URLs; Atom feed notes parsed from the live release
+      (headings stripped); silent installer over the existing per-user install →
+      marker 1.0.1, HKCU Run and PATH identical, installed exe hash == published
+      dist exe, shortcuts + uninstall key intact; live `Updates.CheckAsync("1.0.0")`
+      + real `DownloadVerifiedAsync` of the 61 MB Setup → progress 0–100 %, sha256
+      matches the published checksum; loopback HTTP test: tampered checksum →
+      `InvalidDataException` + file deleted, missing checksum entry → rejected,
+      valid → accepted; `CleanupDownloads` leaves `updates\` empty; STA smoke of
+      the built App (no window shown): App resources load, `UpdateDialog` prompt
+      text/buttons/visibility (installed wording, notes cleanup, fallback when no
+      asset/checksum, error state) and `SettingsView` Updates card
+      (toggle default on, "Check now", "You are running ClearDrive 1.0.1.",
+      status Tag reset on navigate) all correct.
+    - Not yet verified live: the update prompt appearing on screen / being clicked
+      through (dialog UI was exercised in the STA smoke, not shown), and the
+      "Install now" → hidden PowerShell helper → silent install → reopen sequence
+      end to end (the helper's silent installer command is the same one verified
+      by hand; its file swap was not watched). "Later" and "Open release page"
+      clicks also only code-reviewed.
 
 Known limitations / unverified:
 - A **real** (non-dry-run) clean through the new UI has not been run yet — do it
@@ -287,8 +316,9 @@ Known limitations / unverified:
   https://api.nuget.org/v3/index.json` on this machine (ILLink.Tasks + runtime
   packs are not in the local NuGet cache). Plain `dotnet build` stays offline.
 - No CI, no code signing yet (SmartScreen warns on first run). Auto-update landed in
-  1.0.1 (opt-in check, SHA-256 verified); the live in-app install path has not
-  been clicked through on screen yet.
+  1.0.1 (opt-in check, SHA-256 verified; check + download/verify tested live, the
+  on-screen prompt and the install-and-reopen handoff have not been clicked through
+  yet).
 - No LICENSE file in the repo yet — pick one with the owner before calling it open source.
 - Catalog paths assume en-US Windows layout and default install locations.
 - GITHUB: `Sid954/ClearDrive` is public; `gh` is logged in as `Sid954` on the dev
