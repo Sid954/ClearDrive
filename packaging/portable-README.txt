@@ -1,11 +1,13 @@
-ClearDrive 1.0.0 — Portable
+ClearDrive 1.0.1 — Portable
 ============================
 
 Free up space on your C: drive, with a plain-language explanation for every category.
 
 This folder is the portable copy: just run ClearDrive.exe. Nothing is installed,
-nothing is written outside your own user profile, and the app never touches the
-network. You can put the folder on a USB stick or move it wherever you like.
+and nothing is written outside your own user profile. Scanning and cleaning work
+fully offline; the only time the app goes online is its update check against
+GitHub when the window opens (on by default, and you can turn it off in
+Settings). You can put the folder on a USB stick or move it wherever you like.
 
 
 WHAT'S DIFFERENT FROM THE INSTALLER
@@ -66,8 +68,10 @@ REQUIREMENTS & NOTES
   when something you chose needs it (whole-drive WizTree scan, system tools).
 * This build is not code-signed, so Windows SmartScreen may show a "Windows
   protected your PC" notice the first time. Choose "More info" -> "Run anyway".
-* ClearDrive has no telemetry, makes no network calls, and has no registry cleaner,
-  RAM booster or scare tactics.
+* ClearDrive has no telemetry and no registry cleaner, RAM booster or scare
+  tactics. The only network use is the optional update check to GitHub (Settings
+  -> Updates); an update only installs after you accept it and its SHA-256
+  checksum matches the one published with the release.
 
 Source code, issues and newer releases:
 https://github.com/Sid954/ClearDrive

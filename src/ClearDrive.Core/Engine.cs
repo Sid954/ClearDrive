@@ -28,7 +28,7 @@ public static class Catalog
 public static class Env
 {
     public const string AppName = "ClearDrive";
-    public const string Version = "1.0";
+    public const string Version = "1.0.1";
 
     public static bool IsWindows => OperatingSystem.IsWindows();
 

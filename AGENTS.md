@@ -88,7 +88,7 @@ the public repo is https://github.com/Sid954/ClearDrive (branch `main`, release
   - `RecycleBin` — whole-bin query/empty and `RecycleBin.Send(path)` (single file or
     folder recycle via `SHFileOperation` with ALLOWUNDO).
   - `Automation` — installs/removes a weekly `schtasks` job (Safe tier only).
-  - `Env.Version = "1.0"`, `Env.SystemDriveRoot`, `Env.DataDir`, `Env.DriveSpace`.
+  - `Env.Version = "1.0.1"`, `Env.SystemDriveRoot`, `Env.DataDir`, `Env.DriveSpace`.
 - `TreeWalker.cs` — shared directory enumeration used by the analyzer and finders.
 - `Analyzer.cs` — space-map analysis: per-folder allocated sizes with the same
   hardlink/placeholder rules; returns a tree for the treemap.
@@ -148,6 +148,31 @@ the public repo is https://github.com/Sid954/ClearDrive (branch `main`, release
   (`Checkpoint-Computer`), WSL vhdx compact, Docker disk-usage parsing
   (`docker system df`), Minecraft/Prism instance listing, weekly task /
   low-space watcher helpers. (Installer cache lives in `InstallerCache.cs`.)
+- `Updates.cs` — the **only** network code in the app (opt-in update check against
+  GitHub releases; scanning/cleaning never use it). Deliberately avoids the GitHub
+  REST API: unauthenticated `api.github.com` allows only 60 requests/hour per IP
+  (shared connections exhaust it → 403 "rate limit exceeded"). Instead:
+  `NormalizeVersion`, `CompareVersions` (zero-padded dotted), `IsNewer`;
+  `TagFromLatestLocation(location)` reads the tag out of the
+  `LatestPage = https://github.com/Sid954/ClearDrive/releases/latest` 302 Location
+  (`.../releases/tag/v1.2.3` → `v1.2.3`, URL-decoded, null for non-tag URLs);
+  `DownloadUrl(tag, asset)` = deterministic `/releases/download/{tag}/{asset}`;
+  `FromTag(tag, releaseUrl, notes, current)` (null when not newer; installer
+  `ClearDrive-Setup-{ver}.exe`, portable `ClearDrive-Portable-{ver}.zip`,
+  `SHA256SUMS.txt`; sizes 0 since there is no asset JSON); `ParseFeedNotes(xml, tag)`
+  reads notes best-effort from `FeedUrl = .../releases.atom` (XDocument Atom, strips
+  HTML to plain lines; "" on unknown tag/bad xml; `HtmlToText` decodes entities and
+  keeps `- ` list lines); `CheckAsync(current)` fetches `LatestPage` with
+  `AllowAutoRedirect=false` (12 s timeout, UA `ClearDrive/<ver>`), null on 404 or
+  non-3xx, throws on network errors, then `FromTag`; `ParseChecksum` (sha256sum
+  text, accepts `*` and `./` / `.\` name prefixes), `Sha256OfFile`,
+  `VerifyChecksum`; `DownloadVerifiedAsync(info, portable, progress, ct)`
+  (downloads to `UpdatesDir = %LocalAppData%\ClearDrive\updates`, deletes the file
+  and throws `InvalidDataException` when the checksum is missing or mismatched —
+  untrusted bytes are never returned); `CleanupDownloads()` (wipes leftover files
+  and staged dirs on launch). `ReleasePage = .../releases/latest`. Asset names follow
+  the release convention; a release without the expected assets/checksum entry is
+  never auto-installed (dialog falls back to the release page).
 
 ### ClearDrive.App (`src/ClearDrive.App`)
 
@@ -160,6 +185,16 @@ the public repo is https://github.com/Sid954/ClearDrive (branch `main`, release
   - `--integrate <list>` / `--unintegrate <list>` → runs `Integration.ApplyList`
     (list as above), attaches to the console, exits 0 when all succeeded / 1 when
     any failed (used by the installer `[Run]`/`[UninstallRun]` and by hand).
+  - `--check-update [current-version]` → prints "up to date" or the available
+    release's asset names; exit 0 when up to date/available, 2 when GitHub cannot
+    be reached. The optional version argument exists for testing.
+  - Launch check: `ShowMain()` starts `CheckForUpdatesOnLaunchAsync()` once per
+    process (never in `--tray`/CLI modes): wipes leftover downloads, waits ~1.4 s,
+    checks only when `UiSettings.CheckForUpdates` is on (default), stays silent
+    when offline/up to date, and on a newer release shows `UpdateDialog` owned by
+    the main window.
+  - `ExitForUpdate()` sets `Exiting = true` and shuts down so the helper can
+    replace files and reopen ClearDrive.
   - `DispatcherUnhandledException` → appends to `%TEMP%\ClearDrive-error.log` and
     shows `MessageDialog.Info`; never crashes the process.
 - `MainWindow.xaml(.cs)` — the shell:
@@ -252,14 +287,28 @@ the public repo is https://github.com/Sid954/ClearDrive (branch `main`, release
     installed-vs-portable text, `IntegAutoStart`/`IntegDesktop`/`IntegStartMenu`/
     `IntegPath` checkboxes whose `Click` calls `Integration.Apply` then re-detects
     real state, `IntegStatus` result line in Success/Danger, hint restored on
-    `OnNavigated` via `Tag`), low-space watcher threshold, data folder buttons,
-    CLI help text (includes `--integrate`), about, restart-as-admin. Works the
+    `OnNavigated` via `Tag`), low-space watcher threshold, **Updates card**
+    (`UpdatesAutoCheck` bound to `CheckForUpdates`, `UpdatesCheckBtn` "Check now"
+    → `UpdateService.CheckAsync`, result in `UpdateStatus`, then `UpdateDialog`
+    when a newer release exists), data folder buttons, CLI help text (includes
+    `--integrate` and `--check-update`), about, restart-as-admin. Works the
     same for installed and portable copies; portable starts with everything off.
 - Dialogs (`Dialogs/`): `ConfirmCleanDialog` (list of selected categories with tier
   and size, extra warning for Extreme, options Dry run / Recycle Bin / Create
   restore point, button text changes for dry run), `ResultDialog` (headline big
   number, freed caption "Freed (verified)" or "Would free (estimate)" for dry run,
-  notes, per-category outcomes, Done), `MessageDialog` (info message).
+  notes, per-category outcomes, Done), `MessageDialog` (info message),
+  `UpdateDialog` — borderless rounded card like MessageDialog, animated in
+  (opacity 0→1, scale 0.96→1, slide Y 10→0, CubicEase ~220 ms). States: prompt
+  (notes cleaned of markdown headers/bold, "Later" / "Install now"), downloading
+  ("Cancel download" via CTS, determinate `SlimProgress` 0–100 with `x% · a of b`),
+  verifying → installing (calls `UpdateService.LaunchInstaller`, then
+  `App.ExitForUpdate()`), error (message from `UpdateService.Describe`, "Open
+  release page" / "Close" / "Try again"). Closing is blocked while busy unless
+  `App.Exiting`. Releases without the matching asset or checksums fall back to
+  opening the release page. Portable copies replace the exe; installed copies run
+  the silent installer with `/DIR` + `/TASKS` reflecting `Integration.Detect()` so
+  the user's shortcut/PATH/autostart choices carry over.
 - Services (`Services/`):
   - `AppState` — one shared scan (`RunScanAsync`, events `ScanProgressed`,
     `ScanFinished`, `DriveChanged`, `SettingsChanged`), `LastResults`, `LastScanAt`,
@@ -273,7 +322,16 @@ the public repo is https://github.com/Sid954/ClearDrive (branch `main`, release
   - `Settings.cs` — `UiSettings` POCO persisted as `ui-settings.json` in
     `%LocalAppData%\ClearDrive\` (Theme, TrayThresholdPercent, TrayWarnedDate,
     LargeFilesMinMb, DuplicatesMinMb, AnalyzeRoot, LargeRoot, DupRoot,
-    GroupByCategory, DryRun, UseRecycleBin, ScanEngine).
+    GroupByCategory, DryRun, UseRecycleBin, ScanEngine, CheckForUpdates = true).
+  - `UpdateService` — app-side update glue: `CheckAsync()` never throws
+    (`(UpdateInfo?, string? Error)`), `Describe(ex)` friendly messages,
+    `IsPortableCopy => !Integration.IsInstalledCopy()`, `PrepareAsync` (download +
+    SHA-256 verify), `ExtractPortable(zip, version)` (stages `ClearDrive.exe` +
+    `README.txt` under `updates\staged-<ver>`), `LaunchInstaller(info, staged)` —
+    spawns a hidden `powershell.exe -EncodedCommand` helper that sleeps 2 s, then
+    either runs the setup `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=… /TASKS=…`
+    (`-Wait`) or copies the staged exe/README over the portable copy, then starts
+    ClearDrive again (falls back to opening the release page on failure).
   - `TrayService` — tray icon, 15-minute timer, one warning per day below threshold
     (`TrayWarnedDate`), menu: Open / Exit watcher.
 - Themes (`Themes/`): `Dark.xaml`, `Light.xaml` (same brush keys; index 0 of
@@ -322,7 +380,11 @@ optionally elevated), `settings` (open the supported Windows UI), `explain`.
    to free a file without explicit user action.
 8. Report verified free-space delta after cleaning, not the sum of estimates.
 9. No registry cleaner, no "RAM booster", no scare tactics, no fake urgency,
-   no telemetry, no network calls. The app works fully offline.
+   no telemetry. Scanning and cleaning work fully offline. The only network use
+   is the opt-in update check to GitHub releases (`--check-update`, the launch
+   check, `UiSettings.CheckForUpdates` default on); an update may only run after
+   you accept it and its published SHA-256 checksum matches. Never download or
+   install anything silently.
 10. Automation is Safe-tier only, opt-in, and removable.
 
 ## Adding a cleanup rule
@@ -347,11 +409,13 @@ optionally elevated), `settings` (open the supported Windows UI), `explain`.
 - Build (offline, framework-dependent): `dotnet build ClearDrive.sln -c Release`
   or `dotnet build src/ClearDrive.App/ClearDrive.App.csproj -c Release`.
 - Tests: `dotnet run --project tests/ClearDrive.CoreTests/ClearDrive.CoreTests.csproj -c Release`
-  → prints `N passed, 0 failed` (159 checks: PathExpander, Format, catalog
+  → prints `N passed, 0 failed` (178 checks: PathExpander, Format, catalog
   validation — unique ids, tier/action combos, explain-only non-deletable,
   every rule has what/why/after — plus engine/tools checks, FileIndex, WizTree
   CSV parser, DupSense, index-backed big-file/duplicate finders, installer
-  scan/PackGuid, Integration helpers). The harness writes throwaway history files
+  scan/PackGuid, Integration helpers, Updates helpers — version compare,
+  `TagFromLatestLocation`, `FromTag` deterministic asset URLs, Atom feed notes,
+  checksum parsing/verification). The harness writes throwaway history files
   for rule ids `c-a`, `c-b`, `f-1`, `p-glob` into
   `%LocalAppData%\ClearDrive\history\` on a real run — delete those
   `clean-*.json` files afterwards.
@@ -366,7 +430,8 @@ optionally elevated), `settings` (open the supported Windows UI), `explain`.
   ```
   The `--source` is needed the first time because `PublishSingleFile` pulls
   `Microsoft.NET.ILLink.Tasks` and the win-x64 runtime packs, which aren't in a
-  bare local NuGet cache. Build-time only — the app itself never touches the network.
+  bare local NuGet cache. Build-time only — the app itself only uses the network
+  for its opt-in update check.
 - Publish lite (~727 KB, needs .NET 8 Desktop Runtime):
   ```
   dotnet publish src/ClearDrive.App/ClearDrive.App.csproj -c Release -r win-x64 --self-contained false \
@@ -382,8 +447,12 @@ optionally elevated), `settings` (open the supported Windows UI), `explain`.
   `ISCC.exe /DMyAppVersion=… /DMySourceExe=..\dist\ClearDrive.exe installer\ClearDrive.iss`,
   and writes SHA256SUMS. Outputs are git-ignored; attach them to the GitHub
   release. Version bump spots: `ClearDrive.App.csproj` `<Version>`,
-  `installer/ClearDrive.iss` fallback `MyAppVersion`, `packaging/package.ps1`
-  default `-Version`, README download names, `portable-README.txt` heading.
+  `Env.Version` in `src/ClearDrive.Core/Engine.cs` (what About, the CLI banner
+  and the update check compare against), `installer/ClearDrive.iss` fallback
+  `MyAppVersion`, `packaging/package.ps1` default `-Version`, README download
+  names, `portable-README.txt` heading. Release asset names matter to the
+  updater: `ClearDrive-Setup-<ver>.exe`, `ClearDrive-Portable-<ver>.zip`,
+  `SHA256SUMS.txt`; a release missing a checksum entry is never auto-installed.
 - Installer (`installer/ClearDrive.iss`) is per-user only: `PrivilegesRequired=lowest`,
   `DefaultDirName={autopf}\ClearDrive` → `%LocalAppData%\Programs\ClearDrive`, no
   UAC. Tasks (all `checkedonce`, so upgrades remember the user's picks):

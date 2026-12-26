@@ -19,6 +19,8 @@ public sealed class UiSettings
     public bool UseRecycleBin { get; set; }
     /// <summary>"Auto" (WizTree when installed), "WizTree" (only), or "BuiltIn" (ClearDrive's own walker).</summary>
     public string ScanEngine { get; set; } = "Auto";
+    /// <summary>The only network use: ask GitHub for a newer release when the window opens.</summary>
+    public bool CheckForUpdates { get; set; } = true;
 
     private static string FilePath => Path.Combine(Env.DataDir, "ui-settings.json");
     private static readonly JsonSerializerOptions Opts = new() { WriteIndented = true, PropertyNameCaseInsensitive = true };

@@ -1,7 +1,7 @@
 # HANDOFF.md — ClearDrive project state & continuation guide
 
 For the next agent/human picking this up. Read `AGENTS.md` first (rules and safety
-invariants), then this file (state, decisions, backlog). Last updated 2026-12-25.
+invariants), then this file (state, decisions, backlog). Last updated 2026-12-26.
 
 ## Origin story (why the rules look like this)
 
@@ -38,10 +38,10 @@ rewritten with the same catalog guarantees plus new UI and features.
 
 - Solution (`ClearDrive.sln`) = Core + App + tests; builds clean offline:
   0 warnings, 0 errors.
-- `tests/ClearDrive.CoreTests` → **159 passed, 0 failed** (PathExpander, Format,
+- `tests/ClearDrive.CoreTests` → **178 passed, 0 failed** (PathExpander, Format,
   catalog validation, engine helpers, per-path selection/partial clean, tools
   helpers, FileIndex, WizTree CSV parser, DupSense, index-backed finders,
-  InstallerCache scan/PackGuid, Integration helpers).
+  InstallerCache scan/PackGuid, Integration helpers, Updates helpers).
 - 138 rules in `gen_catalog.py` → `catalog.json`: 53 Safe, 54 Deep, 18 Extreme,
   13 Explain-only.
 - Deliverables built and smoke-tested:
@@ -250,6 +250,27 @@ rewritten with the same catalog guarantees plus new UI and features.
     - Published to GitHub: public repo `Sid954/ClearDrive`, `main`, tag `v1.0.0`,
       release `v1.0.0` with the installer, portable zip and SHA256SUMS attached.
       Repo has no LICENSE file yet (owner's call).
+  - **Explain rows + auto-update (v1.0.1, 2026-12-26)**:
+    - `CleanView.Populate` now keeps explain-only rows too (they were filtered out
+      before, so the Explain filter hid them); unmeasured non-deletable rows show
+      "Not measured" instead of "0 B". Commit `789788e` on `main` (was in no
+      release until v1.0.1).
+    - `src/ClearDrive.Core/Updates.cs` + `Services/UpdateService.cs` +
+      `Dialogs/UpdateDialog.xaml(.cs)`: check via the GitHub
+      `releases/latest` **redirect** + `releases.atom` feed (not the REST API —
+      unauthenticated api.github.com returned HTTP 403 "rate limit exceeded"
+      (60 req/hr per IP) during the live test), deterministic asset download URLs,
+      version compare, SHA-256 verify against `SHA256SUMS.txt`, animated prompt
+      with download progress/cancel/retry, hidden PowerShell helper that installs
+      silently (installed copy, preserving `/DIR` + current `/TASKS`) or replaces
+      the exe in place (portable), then reopens ClearDrive.
+    - Launch check in `App.xaml.cs` (normal window only, once per process, ~1.4 s
+      delay, toggle `UiSettings.CheckForUpdates` default on); CLI
+      `--check-update [version]` (exit 0 / 2); Settings **UPDATES** card (toggle,
+      Check now, status) and amended privacy wording; README/AGENTS/HANDOFF say the
+      update check is the only network use.
+    - Tests: 178 passed, 0 failed (rewritten Updates helpers section: tag from
+      redirect, deterministic URLs, Atom feed notes, checksums).
 
 Known limitations / unverified:
 - A **real** (non-dry-run) clean through the new UI has not been run yet — do it
@@ -265,18 +286,24 @@ Known limitations / unverified:
 - `dotnet publish` with `PublishSingleFile` needs `--source
   https://api.nuget.org/v3/index.json` on this machine (ILLink.Tasks + runtime
   packs are not in the local NuGet cache). Plain `dotnet build` stays offline.
-- No CI, no code signing yet (SmartScreen warns on first run), no auto-update.
+- No CI, no code signing yet (SmartScreen warns on first run). Auto-update landed in
+  1.0.1 (opt-in check, SHA-256 verified); the live in-app install path has not
+  been clicked through on screen yet.
 - No LICENSE file in the repo yet — pick one with the owner before calling it open source.
 - Catalog paths assume en-US Windows layout and default install locations.
 - GITHUB: `Sid954/ClearDrive` is public; `gh` is logged in as `Sid954` on the dev
-  box. Pushing/creating releases uses the network; the app itself never does.
+  box. Pushing/creating releases uses the network; the app itself only calls
+  GitHub for its opt-in update check (Settings → Updates, `--check-update`).
 
 ## Decisions already made (don't relitigate without new evidence)
 
 - WPF + .NET 8, zero third-party deps, rules-as-data (JSON via generator script).
 - Start unelevated; elevate on demand. Safe tier must not need UAC.
 - Explain-only tier exists and has no delete path — this is a feature, not a gap.
-- No registry cleaning, telemetry, network, ads, or scare copy. Ever.
+- No registry cleaning, telemetry, ads, or scare copy. Ever. Scanning and cleaning
+  are fully offline; the single network exception is the opt-in update check to
+  GitHub releases (owner request for 1.0.1), and an update only installs after
+  the user accepts it and its published SHA-256 checksum matches.
 - Automation = Safe tier only, opt-in scheduled task.
 - Name "ClearDrive" is a working title; owner may rebrand.
 - Rebuild decisions (new):
@@ -313,8 +340,8 @@ Known limitations / unverified:
    round-trip (window hides to tray on close, reopens from menu).
 5. **Accessibility pass**: AutomationProperties names for remaining glyph-only
    buttons; keyboard focus order in Clean page; contrast check in light theme.
-6. **Signing + auto-update**: code-sign the installer and exe (SmartScreen), then
-   an update check; installer + portable packaging itself is done (Inno Setup).
+6. **Signing**: code-sign the installer and exe (SmartScreen). Auto-update check
+   and verified install shipped in 1.0.1; packaging itself is done (Inno Setup).
 7. **Localization** of UI strings and catalog explanations (currently en-US).
 
 ## How to continue
@@ -344,15 +371,17 @@ ClearDrive.sln       Core + App + tests
 src/ClearDrive.Core/ Models.cs, Engine.cs, Native.cs, TreeWalker.cs, Analyzer.cs,
                      BigFiles.cs, History.cs, Tools.cs, FileIndex.cs,
                      IndexScan.cs, DuplicateSense.cs, InstallerCache.cs,
-                     Integration.cs, catalog.json (generated)
+                     Integration.cs, Updates.cs, catalog.json (generated)
 src/ClearDrive.App/  App.xaml(.cs), MainWindow.xaml(.cs), Ui.cs, GlobalUsings.cs,
                      app.manifest, Assets/ClearDrive.ico,
                      Views/ (Overview, Clean, SpaceMap, LargeFiles, Duplicates,
                      Tools, Activity, Settings, INavigable, ResultRow),
-                     Dialogs/ (ConfirmCleanDialog, ResultDialog, MessageDialog),
-                     Services/ (AppState, Settings, IndexService, TrayService),
+                     Dialogs/ (ConfirmCleanDialog, ResultDialog, MessageDialog,
+                     UpdateDialog),
+                     Services/ (AppState, Settings, IndexService, TrayService,
+                     UpdateService),
                      Themes/ (Dark, Light, Controls), Controls/ (RingGauge, Treemap)
-tests/ClearDrive.CoreTests/ Program.cs (plain console harness, 159 checks)
+tests/ClearDrive.CoreTests/ Program.cs (plain console harness, 178 checks)
 installer/ClearDrive.iss        Inno Setup 6 script for the Windows installer
 packaging/package.ps1           builds release/: installer, portable zip, SHA256SUMS
 packaging/portable-README.txt   README.txt shipped inside the portable zip

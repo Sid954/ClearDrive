@@ -84,8 +84,8 @@
           <StackPanel>
             <TextBlock Text="YOUR DATA" Style="{StaticResource Overline}"/>
             <TextBlock Text="Stays on this PC" Style="{StaticResource CardTitle}" Margin="0,4,0,0"/>
-            <TextBlock Style="{StaticResource BodyMuted}" Margin="0,4,0,4"
-                       Text="ClearDrive has no telemetry and makes no network calls. Settings, clean history and the last scan are plain JSON files in:"/>
+            <TextBlock Style="{StaticResource BodyMuted}" Margin="0,4,0,4" TextWrapping="Wrap"
+                       Text="ClearDrive has no telemetry. The only network call is the update check to GitHub, which you can turn off under Updates — scanning and cleaning never go online. Settings, clean history and the last scan are plain JSON files in:"/>
             <TextBlock x:Name="DataPathText" FontFamily="Cascadia Mono, Consolas" FontSize="12" Foreground="{DynamicResource TextMuted}"
                        Margin="0,0,0,10" TextWrapping="Wrap"/>
             <StackPanel Orientation="Horizontal">
@@ -108,10 +108,24 @@
                 <TextBlock FontFamily="Cascadia Mono, Consolas" FontSize="12" Foreground="{DynamicResource Text}" Margin="0,4,0,0" Text="ClearDrive.exe --clean --tier N --yes [--dry-run] [--recycle]"/>
                 <TextBlock FontFamily="Cascadia Mono, Consolas" FontSize="12" Foreground="{DynamicResource Text}" Margin="0,4,0,0" Text="ClearDrive.exe --tray"/>
                 <TextBlock FontFamily="Cascadia Mono, Consolas" FontSize="12" Foreground="{DynamicResource Text}" Margin="0,4,0,0" Text="ClearDrive.exe --integrate desktop,startmenu,path,autostart   (or --unintegrate all)"/>
+                <TextBlock FontFamily="Cascadia Mono, Consolas" FontSize="12" Foreground="{DynamicResource Text}" Margin="0,4,0,0" Text="ClearDrive.exe --check-update"/>
               </StackPanel>
             </Border>
             <TextBlock Style="{StaticResource Caption}" TextWrapping="Wrap"
                        Text="--clean without --yes only scans and prints what it found; nothing is deleted. Tier 1 is Safe. Explain-only items and guided Windows actions are never touched by --clean. The weekly task installed from Tools runs --clean --tier 1 --yes."/>
+          </StackPanel>
+        </Border>
+
+        <!-- Updates -->
+        <Border Style="{StaticResource Card}" Padding="20,18" Margin="0,0,0,12">
+          <StackPanel>
+            <TextBlock Text="UPDATES" Style="{StaticResource Overline}"/>
+            <TextBlock Text="Stay current" Style="{StaticResource CardTitle}" Margin="0,4,0,0"/>
+            <TextBlock Style="{StaticResource BodyMuted}" Margin="0,4,0,10" TextWrapping="Wrap"
+                       Text="The update check is the only time ClearDrive goes online. When the window opens it asks GitHub for the latest release; if one is newer, a prompt lets you install it now or later. An update is downloaded only after you press Install, and it must match the SHA-256 checksum published with the release before it can run. Scanning and cleaning never use the network."/>
+            <CheckBox x:Name="UpdatesAutoCheck" Content="Check for updates when ClearDrive opens" Margin="0,0,0,10" Click="UpdatesAuto_Changed"/>
+            <Button x:Name="UpdatesCheckBtn" Style="{StaticResource GhostButton}" Content="Check now" HorizontalAlignment="Left" Click="CheckUpdates_Click" MinWidth="108"/>
+            <TextBlock x:Name="UpdateStatus" Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,8,0,0" Text=""/>
           </StackPanel>
         </Border>
 

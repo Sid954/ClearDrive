@@ -1,4 +1,5 @@
 using ClearDrive.App.Dialogs;
+using ClearDrive.App.Services;
 
 namespace ClearDrive.App.Views;
 
@@ -17,7 +18,7 @@ public partial class SettingsView : UserControl, INavigable
         AboutTitle.Text = $"ClearDrive {Env.Version}";
         AboutRules.Text =
             $"{rules.Count} cleanup categories ({rules.Count(r => r.Tier == 1)} Safe, {rules.Count(r => r.Tier == 2)} Deep, " +
-            $"{rules.Count(r => r.Tier == 3)} Extreme, {rules.Count(r => r.Tier == 4)} Explain-only) · no third-party components · works fully offline.";
+            $"{rules.Count(r => r.Tier == 3)} Extreme, {rules.Count(r => r.Tier == 4)} Explain-only) · no third-party components · scanning and cleaning work fully offline.";
         DataPathText.Text = Env.DataDir;
 
         bool admin = Env.IsAdmin;
@@ -32,6 +33,7 @@ public partial class SettingsView : UserControl, INavigable
     public void OnNavigated(object? arg)
     {
         IntegStatus.Tag = null; // returning to the page shows the hint again, not an old result
+        UpdateStatus.Tag = null;
         SyncFromSettings();
     }
 
@@ -57,7 +59,55 @@ public partial class SettingsView : UserControl, INavigable
             : $"Found on this PC: {wt.Display} ({wt.ExePath}). " +
               (Env.IsAdmin ? "ClearDrive is running as administrator, so drive scans go straight to WizTree." : "ClearDrive is running as a standard user, so a whole-drive scan will ask Windows for administrator permission once; cancelling it uses the built-in scan instead.");
         SyncIntegration();
+        UpdatesAutoCheck.IsChecked = AppState.Settings.CheckForUpdates;
+        if ((UpdateStatus.Tag as string) != "result")
+        {
+            UpdateStatus.Foreground = Ui.Res("TextFaint");
+            UpdateStatus.Text = $"You are running ClearDrive {Env.Version}.";
+        }
         _ready = true;
+    }
+
+    // ───────────── updates card ─────────────
+
+    private void UpdatesAuto_Changed(object sender, RoutedEventArgs e)
+    {
+        if (!_ready || sender is not CheckBox cb) return;
+        AppState.Settings.CheckForUpdates = cb.IsChecked == true;
+        AppState.SaveSettings();
+    }
+
+    private async void CheckUpdates_Click(object sender, RoutedEventArgs e)
+    {
+        if (!_ready || !UpdatesCheckBtn.IsEnabled) return;
+        UpdatesCheckBtn.IsEnabled = false;
+        UpdateStatus.Tag = "result";
+        UpdateStatus.Foreground = Ui.Res("TextMuted");
+        UpdateStatus.Text = "Checking GitHub for the latest release…";
+
+        var (info, error) = await UpdateService.CheckAsync();
+
+        if (error != null)
+        {
+            UpdateStatus.Foreground = Ui.Res("Danger");
+            UpdateStatus.Text = "Could not check for updates. " + error;
+        }
+        else if (info == null)
+        {
+            UpdateStatus.Foreground = Ui.Res("Success");
+            UpdateStatus.Text = $"ClearDrive {Env.Version} is up to date.";
+        }
+        else
+        {
+            UpdateStatus.Foreground = Ui.Res("Text");
+            UpdateStatus.Text = $"ClearDrive {info.Version} is available.";
+            var owner = Window.GetWindow(this);
+            UpdateDialog.Show(owner, info);
+            if (App.Exiting) return; // the update helper is about to restart ClearDrive
+            UpdateStatus.Tag = null;
+            SyncFromSettings();
+        }
+        UpdatesCheckBtn.IsEnabled = true;
     }
 
     // ───────────── Windows integration card (works the same for installed and portable copies) ─────────────

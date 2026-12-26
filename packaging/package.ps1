@@ -5,15 +5,15 @@
 #
 # Usage (from anywhere):
 #   powershell -ExecutionPolicy Bypass -File packaging\package.ps1
-#   powershell -ExecutionPolicy Bypass -File packaging\package.ps1 -Version 1.0.0 -SkipPublish
+#   powershell -ExecutionPolicy Bypass -File packaging\package.ps1 -Version 1.0.1 -SkipPublish
 #   powershell -ExecutionPolicy Bypass -File packaging\package.ps1 -Lite     # framework-dependent exe (needs .NET 8 Desktop Runtime)
 #
 # Needs: .NET 8 SDK (dotnet), Inno Setup 6 (ISCC.exe in %LOCALAPPDATA%\Programs\Inno Setup 6,
 # Program Files (x86)\Inno Setup 6 or Program Files\Inno Setup 6).
-# The publish step is the only step that uses the network (NuGet for single-file runtime packs);
-# the app itself never does.
+# The publish step uses the network (NuGet for single-file runtime packs); the app itself
+# only goes online for its opt-in update check against GitHub releases.
 param(
-    [string]$Version = "1.0.0",
+    [string]$Version = "1.0.1",
     [switch]$SkipPublish,
     [switch]$Lite
 )

@@ -453,6 +453,70 @@ try
     Check("integration detect runs", ist.ExeDir.Length > 0 && ist.ExePath.Length > 0);
     Check("integration installed copy is false for the test runner", !Integration.IsInstalledCopy());
 
+    // ───────────── Updates helpers ─────────────
+    Section("Updates helpers");
+    Check("update version normalization", Updates.NormalizeVersion("v1.0.2") == "1.0.2" &&
+        Updates.NormalizeVersion("V2.0.0-beta+1") == "2.0.0" && Updates.NormalizeVersion("") == "");
+    Check("update version compare pads zeros", Updates.CompareVersions("1.0", "1.0.0") == 0);
+    Check("update 1.0.1 beats 1.0", Updates.IsNewer("1.0.1", "1.0"));
+    Check("update 1.0.10 beats 1.0.9", Updates.IsNewer("1.0.10", "1.0.9"));
+    Check("update rejects older and equal", !Updates.IsNewer("1.0.0", "1.0.1") && !Updates.IsNewer("1.0.1", "1.0.1"));
+    Check("update rejects unparsable", !Updates.IsNewer("garbage", "1.0.0") && !Updates.IsNewer("", "1.0.0"));
+    Check("update tag comes from releases/latest redirect",
+        Updates.TagFromLatestLocation("https://github.com/Sid954/ClearDrive/releases/tag/v1.0.2") == "v1.0.2" &&
+        Updates.TagFromLatestLocation("https://github.com/Sid954/ClearDrive/releases/tag/v1.0.2%2Bbuild") == "v1.0.2+build" &&
+        Updates.TagFromLatestLocation("/Sid954/ClearDrive/releases/tag/v1.0.2?x=1") == "v1.0.2");
+    Check("update tag rejects non-tag locations",
+        Updates.TagFromLatestLocation("https://github.com/Sid954/ClearDrive/releases") == null &&
+        Updates.TagFromLatestLocation("") == null && Updates.TagFromLatestLocation(null) == null);
+    var up = Updates.FromTag("v1.0.2", "https://github.com/Sid954/ClearDrive/releases/tag/v1.0.2", "Fixes\n- Item one", "1.0.1");
+    Check("update builds from a newer tag",
+        up != null && up.Version == "1.0.2" && up.TagName == "v1.0.2" &&
+        up.ReleaseUrl.EndsWith("/releases/tag/v1.0.2") && up.Notes.Contains("Fixes"));
+    Check("update uses deterministic asset URLs",
+        up != null && up.InstallerName == "ClearDrive-Setup-1.0.2.exe" &&
+        up.InstallerUrl == "https://github.com/Sid954/ClearDrive/releases/download/v1.0.2/ClearDrive-Setup-1.0.2.exe" &&
+        up.PortableName == "ClearDrive-Portable-1.0.2.zip" &&
+        up.PortableUrl == "https://github.com/Sid954/ClearDrive/releases/download/v1.0.2/ClearDrive-Portable-1.0.2.zip" &&
+        up.ChecksumsUrl == "https://github.com/Sid954/ClearDrive/releases/download/v1.0.2/SHA256SUMS.txt");
+    Check("update from tag ignores same, older or empty versions",
+        Updates.FromTag("v1.0.2", null, "", "1.0.2") == null && Updates.FromTag("v1.0.1", null, "", "1.0.2") == null &&
+        Updates.FromTag("", null, "", "1.0.2") == null && Updates.FromTag("v0.9", null, "", "1.0.2") == null);
+    const string feedXml = """
+    <?xml version="1.0" encoding="UTF-8"?>
+    <feed xmlns="http://www.w3.org/2005/Atom">
+      <entry>
+        <link rel="alternate" type="text/html" href="https://github.com/Sid954/ClearDrive/releases/tag/v1.0.1"/>
+        <title>ClearDrive 1.0.1</title>
+        <content type="html">&lt;h2&gt;Fixes&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;Explain rows show &amp;amp; stay&lt;/li&gt;&lt;li&gt;Auto-update&lt;/li&gt;&lt;/ul&gt;</content>
+      </entry>
+      <entry>
+        <link rel="alternate" type="text/html" href="https://github.com/Sid954/ClearDrive/releases/tag/v1.0.0"/>
+        <title>ClearDrive 1.0.0</title>
+        <content type="html">&lt;p&gt;Old notes&lt;/p&gt;</content>
+      </entry>
+    </feed>
+    """;
+    string feedNotes = Updates.ParseFeedNotes(feedXml, "v1.0.1");
+    Check("update feed notes pick the matching tag and strip HTML",
+        feedNotes.Contains("Fixes") && feedNotes.Contains("- Explain rows show & stay") &&
+        feedNotes.Contains("- Auto-update") && !feedNotes.Contains("<") && !feedNotes.Contains("Old notes"));
+    Check("update feed notes are empty for unknown tag or bad xml",
+        Updates.ParseFeedNotes(feedXml, "v9.9.9") == "" && Updates.ParseFeedNotes("not xml", "v1.0.1") == "");
+    string h1 = new('a', 64), h2 = new('b', 64);
+    string sums = $"\uFEFF{h1} *ClearDrive-Setup-1.0.2.exe\r\n{h2}  .\\ClearDrive-Portable-1.0.2.zip\r\n";
+    Check("update checksum finds installer hash", Updates.ParseChecksum(sums, "ClearDrive-Setup-1.0.2.exe") == h1);
+    Check("update checksum finds portable hash with ./ prefix", Updates.ParseChecksum(sums, "ClearDrive-Portable-1.0.2.zip") == h2);
+    Check("update checksum ignores unknown or malformed lines",
+        Updates.ParseChecksum(sums, "other.exe") == null && Updates.ParseChecksum("xyz *ClearDrive-Setup-1.0.2.exe", "ClearDrive-Setup-1.0.2.exe") == null);
+    string upFile = Path.Combine(root, "update-test.bin");
+    File.WriteAllText(upFile, "clear drive update payload");
+    string upHash = Updates.Sha256OfFile(upFile);
+    Check("update sha256 is 64 hex chars", upHash.Length == 64 && upHash.All(Uri.IsHexDigit));
+    Check("update checksum verify accepts the matching hash", Updates.VerifyChecksum(upFile, upHash) && Updates.VerifyChecksum(upFile, upHash.ToUpperInvariant()));
+    Check("update checksum verify rejects wrong, empty or malformed hash",
+        !Updates.VerifyChecksum(upFile, h1) && !Updates.VerifyChecksum(upFile, null) && !Updates.VerifyChecksum(upFile, "abc"));
+
     // ───────────── Tools smoke ─────────────
     Section("Tools smoke");
     var wsl = WslTool.List();

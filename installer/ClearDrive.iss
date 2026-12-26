@@ -6,10 +6,10 @@
 ; those again; settings, history and installer-cache backups in %LocalAppData%\ClearDrive stay.
 ;
 ; Build from the repo root with packaging\package.ps1, or directly:
-;   ISCC.exe /DMyAppVersion=1.0.0 /DMySourceExe=..\dist\ClearDrive.exe installer\ClearDrive.iss
+;   ISCC.exe /DMyAppVersion=1.0.1 /DMySourceExe=..\dist\ClearDrive.exe installer\ClearDrive.iss
 
 #ifndef MyAppVersion
-  #define MyAppVersion "1.0.0"
+  #define MyAppVersion "1.0.1"
 #endif
 #ifndef MySourceExe
   #define MySourceExe "..\dist\ClearDrive.exe"
